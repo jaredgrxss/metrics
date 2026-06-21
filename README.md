@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Metrics
 
-## Getting Started
+Metrics is an analytics platform designed to turn data from the Fitbit Air into clear, actionable health and wellness insights. It brings key measurements together in one place, making it easier to explore trends, understand changes over time, and gain a more complete view of the data captured by the device.
 
-First, run the development server:
+## Purpose
+
+Wearable devices collect a significant amount of information, but individual measurements often lack context. Metrics is being built to provide a deeper analytical layer through:
+
+- Historical trend analysis
+- Clear visualizations of health and activity data
+- Comparisons across configurable time periods
+- Relationships between related measurements
+- Personalized summaries and insights
+
+## Project Status
+
+Metrics is currently under active development. Features, data models, and the user experience may change as the platform evolves.
+
+## Technology
+
+The application is built with:
+
+- [Next.js](https://nextjs.org/)
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+
+## Local Development
+
+### Prerequisites
+
+- Node.js 20 or later
+- [pnpm](https://pnpm.io/)
+
+Install dependencies and start the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To create a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm build
+pnpm start
+```
 
-## Learn More
+## Disclaimer
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Metrics is intended for informational and analytical purposes only. It is not a medical device and should not be used as a substitute for professional medical advice, diagnosis, or treatment.
