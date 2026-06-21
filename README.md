@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/Metrics.png" alt="Metrics logo" width="500" />
+</p>
+
 # Metrics
 
 Metrics is an analytics platform designed to turn data from the Fitbit Air into clear, actionable health and wellness insights. It brings key measurements together in one place, making it easier to explore trends, understand changes over time, and gain a more complete view of the data captured by the device.
