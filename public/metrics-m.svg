@@ -1,0 +1,23 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Metrics M Mark</title>
+  <desc id="desc">A minimalist geometric black M logo mark on a transparent background.</desc>
+  <path fill="#111111" fill-rule="evenodd" clip-rule="evenodd" d="
+    M 220 250
+    L 315 250
+    L 600 774
+    L 512 774
+    L 314 410
+    L 314 774
+    L 220 774
+    Z
+
+    M 804 250
+    L 804 774
+    L 710 774
+    L 710 410
+    L 650 520
+    L 540 565
+    L 718 250
+    Z
+  "/>
+</svg>
