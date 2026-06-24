@@ -44,4 +44,9 @@ jobs:
         run: pnpm format:check
 
       - name: Build application
+        env:
+          BETTER_AUTH_SECRET: ci-build-secret
+          BETTER_AUTH_URL: http://localhost:3000
+          GOOGLE_CLIENT_ID: ci-google-client-id
+          GOOGLE_CLIENT_SECRET: ci-google-client-secret
         run: pnpm build
