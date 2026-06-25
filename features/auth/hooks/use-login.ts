@@ -37,7 +37,7 @@ export function useLogin() {
 
     const result = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/dashboard",
+      callbackURL: "/home",
       errorCallbackURL: "/login",
     });
 
