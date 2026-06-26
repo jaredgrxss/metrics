@@ -7,14 +7,13 @@ export default function AppLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // Dasboard Navigation
     <div className="min-h-screen md:flex">
       <DesktopSidebar />
 
-      <div className="flex min-h-screen flex-1 flex-col">
+      <div className="relative flex h-screen flex-1 flex-col overflow-hidden">
         <MobileNavBar />
 
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 overflow-y-auto p-2">{children}</main>
       </div>
     </div>
   );
