@@ -1,8 +1,7 @@
-export default function DashboardPage() {
+export default function HomePage() {
   return (
     <>
-      <h1>You have successfully logged in!</h1>
-      <button>Sign Out</button>
+      <h1>This is the home page</h1>
     </>
   );
 }
