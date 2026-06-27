@@ -4,6 +4,8 @@ import { getAuth } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { UserIntegrationModel } from "@/lib/db/models/user_integrations";
 
+export const dynamic = "force-dynamic";
+
 export default async function HealthConnectedLayout({
   children,
 }: Readonly<{
