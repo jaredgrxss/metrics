@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SignOutButton from "@/features/auth/components/SignOutButton";
 import NavLinks from "./NavLinks";
 
 export default function DesktopSidebar() {
@@ -35,12 +36,7 @@ export default function DesktopSidebar() {
           >
             Send feedback
           </a>
-          <button
-            type="button"
-            className="rounded-lg px-3 py-2 text-left text-sm text-black/60 transition-colors hover:bg-black/[0.03] hover:text-black"
-          >
-            Log out
-          </button>
+          <SignOutButton />
         </div>
       </div>
     </aside>

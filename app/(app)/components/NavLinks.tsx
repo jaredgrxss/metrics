@@ -4,11 +4,7 @@ import { usePathname } from "next/navigation";
 import { navItems } from "./nav-items";
 import NavItem from "./NavItem";
 
-type NavLinksProps = {
-  onNavigate?: () => void;
-};
-
-export default function NavLinks({ onNavigate }: NavLinksProps) {
+export default function NavLinks() {
   const pathname = usePathname();
 
   return (
@@ -19,7 +15,6 @@ export default function NavLinks({ onNavigate }: NavLinksProps) {
           label={item.label}
           href={item.href}
           isActive={pathname === item.href}
-          onNavigate={onNavigate}
         />
       ))}
     </nav>

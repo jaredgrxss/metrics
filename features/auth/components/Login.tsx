@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLogin } from "../hooks/use-login";
+import { useAuth } from "../hooks/use-auth";
 
 export default function Login() {
   const {
@@ -11,7 +11,7 @@ export default function Login() {
     isGoogleLoading,
     signInWithEmail,
     signInWithGoogle,
-  } = useLogin();
+  } = useAuth();
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center gap-y-5">
