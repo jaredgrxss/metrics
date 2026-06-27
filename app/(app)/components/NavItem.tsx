@@ -3,19 +3,16 @@ import type { NavItem as NavItemType } from "./nav-items";
 
 type NavItemProps = NavItemType & {
   isActive?: boolean;
-  onNavigate?: () => void;
 };
 
 export default function NavItem({
   label,
   href,
   isActive = false,
-  onNavigate,
 }: NavItemProps) {
   return (
     <Link
       href={href}
-      onClick={onNavigate}
       aria-current={isActive ? "page" : undefined}
       className={`rounded-lg px-3 py-2 text-base transition-colors ${
         isActive

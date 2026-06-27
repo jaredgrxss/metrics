@@ -56,12 +56,13 @@ export default function MobileNavBar() {
         {menuOpen && (
           <motion.div
             className="absolute inset-x-0 top-full z-50 origin-top overflow-hidden rounded-b-2xl border-b border-black/10 bg-white p-3 shadow-lg shadow-black/5"
+            onClick={() => setMenuOpen(false)}
             initial={{ opacity: 0, scaleY: 0.96 }}
             animate={{ opacity: 1, scaleY: 1 }}
             exit={{ opacity: 0, scaleY: 0.96 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
-            <NavLinks onNavigate={() => setMenuOpen(false)} />
+            <NavLinks />
           </motion.div>
         )}
       </AnimatePresence>
