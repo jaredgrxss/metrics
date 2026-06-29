@@ -2,11 +2,11 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
-import { UserIntegrationModel } from "@/lib/db/models/user_integrations";
+import { PlaidIntegrationModel } from "@/lib/db/models/plaid_integrations";
 
 export const dynamic = "force-dynamic";
 
-export default async function HealthConnectedLayout({
+export default async function AccountConnectedLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -22,14 +22,13 @@ export default async function HealthConnectedLayout({
 
   await connectDB();
 
-  const integration = await UserIntegrationModel.exists({
+  const integration = await PlaidIntegrationModel.exists({
     userId: session.user.id,
-    provider: "google_health",
     status: "connected",
   });
 
   if (!integration) {
-    redirect("/connect-health");
+    redirect("/connect-account");
   }
 
   return children;
