@@ -4,17 +4,17 @@
 
 # Metrics
 
-Metrics is an analytics platform designed to turn data from the Fitbit Air into clear, actionable health and wellness insights. It brings key measurements together in one place, making it easier to explore trends, understand changes over time, and gain a more complete view of the data captured by the device.
+Metrics is a personal finance tracking application designed to bring accounts, transactions, budgets, and financial trends into one focused workspace. It is built as a private dashboard for understanding spending patterns, monitoring progress, and making day-to-day financial decisions with clearer context.
 
 ## Purpose
 
-Wearable devices collect a significant amount of information, but individual measurements often lack context. Metrics is being built to provide a deeper analytical layer through:
+Personal finance data is often scattered across accounts, statements, apps, and spreadsheets. Metrics is being built to provide a cleaner analytical layer through:
 
-- Historical trend analysis
-- Clear visualizations of health and activity data
-- Comparisons across configurable time periods
-- Relationships between related measurements
-- Personalized summaries and insights
+- Account and balance tracking
+- Transaction review and categorization
+- Budget monitoring
+- Spending and income trend analysis
+- Personalized summaries and financial insights
 
 ## Project Status
 
@@ -54,4 +54,4 @@ pnpm start
 
 ## Disclaimer
 
-Metrics is intended for informational and analytical purposes only. It is not a medical device and should not be used as a substitute for professional medical advice, diagnosis, or treatment.
+Metrics is intended for personal informational and analytical purposes only. It is not financial, investment, tax, or legal advice.
