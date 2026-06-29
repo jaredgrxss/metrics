@@ -17,7 +17,7 @@ export default function DesktopSidebar() {
           <p className="text-sm font-semibold tracking-tight text-black">
             Metrics
           </p>
-          <p className="text-xs text-black/40">Performance dashboard</p>
+          <p className="text-xs text-black/40">Financial dashboard</p>
         </div>
       </div>
 

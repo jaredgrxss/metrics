@@ -5,24 +5,24 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   {
-    label: "Home",
-    href: "/home",
+    label: "Dashboard",
+    href: "/dashboard",
   },
   {
-    label: "Sleep",
-    href: "/sleep",
+    label: "Transactions",
+    href: "/transactions",
   },
   {
-    label: "Workouts",
-    href: "/workouts",
+    label: "Budgets",
+    href: "/budgets",
   },
   {
-    label: "Nutrition",
-    href: "/nutrition",
+    label: "Accounts",
+    href: "/accounts",
   },
   {
-    label: "Progress",
-    href: "/progress",
+    label: "Reports",
+    href: "/reports",
   },
   {
     label: "Settings",
