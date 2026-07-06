@@ -22,6 +22,7 @@ export default function Login() {
         width={50}
         height={50}
         className="mx-auto"
+        priority
       />
 
       <p className="text-center font-semibold text-black/70">Sign In</p>
