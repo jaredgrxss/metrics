@@ -3,6 +3,7 @@ import "server-only";
 import {
   Configuration,
   CountryCode,
+  ItemPublicTokenExchangeRequest,
   LinkTokenCreateRequest,
   PlaidApi,
   PlaidEnvironments,
@@ -47,11 +48,27 @@ export async function createPlaidLinkToken(userId: string) {
     user: {
       client_user_id: userId,
     },
-    ...(redirectUri ? { redirect_uri: redirectUri } : {}),
-    ...(webhook ? { webhook } : {}),
+    // ...(redirectUri ? { redirect_uri: redirectUri } : {}),
+    // ...(webhook ? { webhook } : {}),
   };
 
   const response = await client.linkTokenCreate(config);
 
   return response.data.link_token;
 }
+
+export async function exchangePublicToken(public_token: string) {
+  const client = getPlaidClient();
+
+  const config: ItemPublicTokenExchangeRequest = {
+    public_token,
+  };
+  const response = await client.itemPublicTokenExchange(config);
+
+  return {
+    item_id: response.data.item_id,
+    access_token: response.data.access_token,
+  };
+}
+
+export async function removePlaidItem() {}
