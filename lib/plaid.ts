@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  AccountsGetRequest,
   Configuration,
   CountryCode,
   ItemPublicTokenExchangeRequest,
@@ -37,19 +38,15 @@ function getPlaidClient() {
 export async function createPlaidLinkToken(userId: string) {
   const client = getPlaidClient();
 
-  const redirectUri = process.env.PLAID_REDIRECT_URI;
-  const webhook = process.env.PLAID_WEBHOOK_URL;
-
   const config: LinkTokenCreateRequest = {
     client_name: "Metrics",
     country_codes: [CountryCode.Us],
     language: "en",
-    products: [Products.Transactions, Products.Investments],
+    products: [Products.Transactions],
+    additional_consented_products: [Products.Investments],
     user: {
       client_user_id: userId,
     },
-    // ...(redirectUri ? { redirect_uri: redirectUri } : {}),
-    // ...(webhook ? { webhook } : {}),
   };
 
   const response = await client.linkTokenCreate(config);
@@ -71,4 +68,17 @@ export async function exchangePublicToken(public_token: string) {
   };
 }
 
-export async function removePlaidItem() {}
+export async function fetchAccounts(access_token: string) {
+  const client = getPlaidClient();
+
+  const config: AccountsGetRequest = {
+    access_token,
+  };
+
+  const response = await client.accountsGet(config);
+
+  return {
+    accounts: response.data.accounts,
+    item: response.data.item,
+  };
+}

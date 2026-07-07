@@ -4,6 +4,7 @@ import LoadingSkeleton from "@/components/LoadingSkeleton";
 import { usePlaidLink, PlaidLinkOptions } from "react-plaid-link";
 import { useState } from "react";
 import { saveIntegration } from "../actions";
+import { useRouter } from "next/navigation";
 
 export function FinancialAccountConnect({
   linkToken,
@@ -12,6 +13,7 @@ export function FinancialAccountConnect({
 }) {
   const [isConnecting, setIsConnecting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   const config: PlaidLinkOptions = {
     onSuccess: async (public_token) => {
@@ -23,10 +25,14 @@ export function FinancialAccountConnect({
       if (!result.ok) {
         setError(result.message);
         setIsConnecting(false);
+        return;
       }
+
+      router.replace("/dashboard");
     },
     onExit: (err) => {
       if (err) {
+        console.error(err);
         setError("Unable to connect your account. Please try again.");
       }
     },
