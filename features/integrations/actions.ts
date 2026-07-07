@@ -1,16 +1,89 @@
 "use server";
-import { exchangePublicToken } from "@/lib/plaid";
+
+import { exchangePublicToken, fetchAccounts } from "@/lib/plaid";
+import { getAuth } from "@/lib/auth";
+import { headers } from "next/headers";
 import { PlaidIntegrationModel } from "@/lib/db/models/plaid_integrations";
+import { FinancialAccountModel } from "@/lib/db/models/financial_accounts";
 import { connectDB } from "@/lib/db";
 
 export async function saveIntegration(public_token: string) {
   try {
-    const { access_token, item_id } = await exchangePublicToken(public_token);
+    const auth = await getAuth();
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+
+    if (!session) {
+      return {
+        ok: false,
+        message: "You must be signed in to connect an account",
+      };
+    }
 
     await connectDB();
 
+    const { access_token, item_id } = await exchangePublicToken(public_token);
+    const { accounts, item } = await fetchAccounts(access_token);
+
+    const integration = await PlaidIntegrationModel.findOneAndUpdate(
+      {
+        userId: session.user.id,
+        plaidItemId: item_id,
+      },
+      {
+        $set: {
+          userId: session.user.id,
+          status: "connected",
+          plaidAccessToken: access_token,
+          plaidItemId: item_id,
+          institutionId: item.institution_id ?? undefined,
+          products: item.products ?? [],
+        },
+        $setOnInsert: {
+          connectedAt: new Date(),
+        },
+      },
+      {
+        new: true,
+        upsert: true,
+      },
+    );
+
+    await Promise.all(
+      accounts.map((account) =>
+        FinancialAccountModel.findOneAndUpdate(
+          {
+            userId: session.user.id,
+            plaidAccountId: account.account_id,
+          },
+          {
+            $set: {
+              userId: session.user.id,
+              plaidIntegrationId: integration._id,
+              plaidItemId: item_id,
+              plaidAccountId: account.account_id,
+              name: account.name,
+              officialName: account.official_name ?? undefined,
+              type: account.type,
+              subtype: account.subtype ?? undefined,
+              mask: account.mask ?? undefined,
+              currentBalance: account.balances.current ?? undefined,
+              availableBalance: account.balances.available ?? undefined,
+              isoCurrencyCode: account.balances.iso_currency_code ?? undefined,
+              isActive: true,
+            },
+          },
+          {
+            upsert: true,
+          },
+        ),
+      ),
+    );
+
     return { ok: true, message: "Integration saved successfully" };
   } catch (error) {
+    console.warn(error);
     return {
       ok: false,
       message: "Failed to save account integration",
