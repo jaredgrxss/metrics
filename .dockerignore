@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env*
+.git
+.github
+.husky
+.next
+coverage
+Dockerfile
+node_modules
+npm-debug.log*
+pnpm-debug.log*
+README.md
+tsconfig.tsbuildinfo
