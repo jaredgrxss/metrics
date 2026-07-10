@@ -10,6 +10,7 @@ import {
   PlaidEnvironments,
   Products,
 } from "plaid";
+import type { TransactionsSyncRequest } from "plaid";
 
 type PlaidEnvironment = keyof typeof PlaidEnvironments;
 
@@ -44,6 +45,8 @@ export async function createPlaidLinkToken(userId: string) {
     language: "en",
     products: [Products.Transactions],
     additional_consented_products: [Products.Investments],
+    webhook: process.env.PLAID_WEBHOOK_URL,
+    redirect_uri: process.env.PLAID_REDIRECT_URI,
     user: {
       client_user_id: userId,
     },
@@ -81,4 +84,21 @@ export async function fetchAccounts(access_token: string) {
     accounts: response.data.accounts,
     item: response.data.item,
   };
+}
+
+export async function transactionsSync(params: {
+  accessToken: string;
+  cursor?: string;
+}) {
+  const client = getPlaidClient();
+
+  const config: TransactionsSyncRequest = {
+    access_token: params.accessToken,
+    cursor: params.cursor,
+    count: 500,
+  };
+
+  const response = await client.transactionsSync(config);
+
+  return response.data;
 }

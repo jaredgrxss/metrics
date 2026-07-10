@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { PlaidIntegrationModel } from "@/lib/db/models/plaid_integrations";
 import { FinancialAccountModel } from "@/lib/db/models/financial_accounts";
 import { connectDB } from "@/lib/db";
+import syncTransactions from "@/features/transactions/sync";
 
 export async function saveIntegration(public_token: string) {
   try {
@@ -80,6 +81,14 @@ export async function saveIntegration(public_token: string) {
         ),
       ),
     );
+
+    // temporarily do transaction syncing syncrhonously,
+    // will move to a async model later
+    try {
+      await syncTransactions(item_id);
+    } catch (error) {
+      console.error("An error occurred while syncing transactions.", error);
+    }
 
     return { ok: true, message: "Integration saved successfully" };
   } catch (error) {
