@@ -8,7 +8,6 @@ export type Transaction = {
   plaidIntegrationId: mongoose.Types.ObjectId;
   plaidAccountId: string;
   plaidTransactionId: string;
-  name: string;
   merchantName?: string;
   amount: number;
   date: Date;
@@ -45,10 +44,6 @@ const TransactionSchema = new Schema<Transaction>(
       type: String,
       required: true,
       index: true,
-    },
-    name: {
-      type: String,
-      required: true,
     },
     merchantName: {
       type: String,
