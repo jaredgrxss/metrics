@@ -47,6 +47,9 @@ export async function createPlaidLinkToken(userId: string) {
     additional_consented_products: [Products.Investments],
     webhook: process.env.PLAID_WEBHOOK_URL,
     redirect_uri: process.env.PLAID_REDIRECT_URI,
+    transactions: {
+      days_requested: 730,
+    },
     user: {
       client_user_id: userId,
     },
