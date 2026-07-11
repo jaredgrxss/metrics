@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import NavLinks from "./NavLinks";
+import SignOutButton from "@/features/auth/components/SignOutButton";
 
 export default function MobileNavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -63,6 +64,9 @@ export default function MobileNavBar() {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <NavLinks />
+            <div className="mt-3 border-t border-black/10 pt-3">
+              <SignOutButton />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
