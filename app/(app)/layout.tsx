@@ -1,8 +1,6 @@
 import DesktopSidebar from "./components/DesktopSidebar";
 import MobileNavBar from "./components/MobileNavBar";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import { getAuth } from "@/lib/auth";
+import requireSession from "@/features/auth/require-session";
 
 export const dynamic = "force-dynamic";
 
@@ -11,14 +9,7 @@ export default async function AppLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const auth = await getAuth();
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/login");
-  }
+  await requireSession();
 
   return (
     <div className="min-h-screen md:flex">
