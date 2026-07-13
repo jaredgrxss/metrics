@@ -21,8 +21,8 @@ export const navItems: NavItem[] = [
     href: "/accounts",
   },
   {
-    label: "Reports",
-    href: "/reports",
+    label: "Investments",
+    href: "/investments",
   },
   {
     label: "Settings",
