@@ -1,8 +1,7 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { getAuth } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { PlaidIntegrationModel } from "@/lib/db/models/plaid_integrations";
+import requireSession from "@/features/auth/require-session";
 
 export const dynamic = "force-dynamic";
 
@@ -11,14 +10,7 @@ export default async function AccountConnectedLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const auth = await getAuth();
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) {
-    redirect("/login");
-  }
+  const session = await requireSession();
 
   await connectDB();
 
