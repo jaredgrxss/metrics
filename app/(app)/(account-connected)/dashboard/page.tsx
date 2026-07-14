@@ -2,7 +2,11 @@ import requireSession from "@/features/auth/require-session";
 import MetricRing from "@/features/dashboard/components/MetricRing";
 import WeeklySelector from "@/features/dashboard/components/WeeklySelector";
 import { getUserMetricsOverview } from "@/features/dashboard/queries";
-import { parseISO, startOfWeek, endOfWeek } from "date-fns";
+import {
+  addUtcDays,
+  parseUtcDateParam,
+  startOfUtcWeek,
+} from "@/lib/date-utils";
 
 export default async function DashboardPage({
   searchParams,
@@ -13,10 +17,9 @@ export default async function DashboardPage({
 
   const { week } = await searchParams;
 
-  const selectedDate = week ? parseISO(week) : new Date();
-
-  const weekStart = startOfWeek(selectedDate, { weekStartsOn: 1 });
-  const weekEnd = endOfWeek(selectedDate, { weekStartsOn: 1 });
+  const selectedDate = parseUtcDateParam(week);
+  const weekStart = startOfUtcWeek(selectedDate);
+  const weekEnd = addUtcDays(weekStart, 7);
 
   const overview = await getUserMetricsOverview(
     session.user.id,
@@ -25,26 +28,19 @@ export default async function DashboardPage({
   );
 
   return (
-    <section className="flex flex-col">
+    <section className="flex flex-col px-4 py-1">
       <WeeklySelector selectedDate={selectedDate} />
 
       {/* Overview Widgets */}
-      <div className="flex flex-1">
-        <MetricRing
-          score={75}
-          label="Spending"
-          colorClassName="stroke-emerald-500"
-        />
-        <MetricRing
-          score={50}
-          label="Flow"
-          colorClassName="stroke-emerald-500"
-        />
-        <MetricRing
-          score={75}
-          label="Growth"
-          colorClassName="stroke-emerald-500"
-        />
+      <div className="mx-auto grid w-full max-w-md grid-cols-3 justify-items-center gap-3 pt-3">
+        {Object.values(overview).map((metric) => (
+          <MetricRing
+            key={metric.label}
+            score={metric.score}
+            label={metric.label}
+            tone={metric.tone}
+          />
+        ))}
       </div>
     </section>
   );
