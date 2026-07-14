@@ -18,7 +18,7 @@ export default async function AppLayout({
       <div className="relative flex h-screen flex-1 flex-col overflow-hidden">
         <MobileNavBar />
 
-        <main className="flex-1 overflow-y-auto p-2">{children}</main>
+        <main className="flex-1 overflow-y-auto px-1">{children}</main>
       </div>
     </div>
   );
