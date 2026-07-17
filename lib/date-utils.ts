@@ -3,10 +3,12 @@ export function parseUtcDateParam(value?: string) {
     return new Date(`${value}T00:00:00.000Z`);
   }
 
-  const now = new Date();
+  return startOfUtcDay(new Date());
+}
 
+export function startOfUtcDay(date: Date) {
   return new Date(
-    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
   );
 }
 
