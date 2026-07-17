@@ -1,12 +1,18 @@
 import "server-only";
 
 import { connectDB } from "@/lib/db";
+import { InvestmentHoldingSnapshotModel } from "@/lib/db/models/investment_holdings_snapshots";
+import type { InvestmentHoldingSnapshot } from "@/lib/db/models/investment_holdings_snapshots";
 import { TransactionModel } from "@/lib/db/models/transactions";
 import type { Transaction } from "@/lib/db/models/transactions";
 import { addUtcDays } from "@/lib/date-utils";
 import type { MetricRingTone } from "@/features/dashboard/components/MetricRing";
 
 type DashboardTransaction = Transaction & {
+  _id: unknown;
+};
+
+type DashboardInvestmentHoldingSnapshot = InvestmentHoldingSnapshot & {
   _id: unknown;
 };
 
@@ -36,15 +42,25 @@ export async function getUserMetricsOverview(
   await connectDB();
 
   const baselineStartDate = addUtcDays(startDate, -56);
+  const growthStartDate = addUtcDays(startDate, -14);
 
-  const transactions = await TransactionModel.find({
-    userId,
-    date: {
-      $gte: baselineStartDate,
-      $lt: endDate,
-    },
-    pending: false,
-  }).lean<DashboardTransaction[]>();
+  const [transactions, investmentSnapshots] = await Promise.all([
+    TransactionModel.find({
+      userId,
+      date: {
+        $gte: baselineStartDate,
+        $lt: endDate,
+      },
+      pending: false,
+    }).lean<DashboardTransaction[]>(),
+    InvestmentHoldingSnapshotModel.find({
+      userId,
+      snapshotDate: {
+        $gte: growthStartDate,
+        $lt: endDate,
+      },
+    }).lean<DashboardInvestmentHoldingSnapshot[]>(),
+  ]);
 
   return {
     spending: {
@@ -59,7 +75,7 @@ export async function getUserMetricsOverview(
     },
     growth: {
       label: "Growth",
-      score: calculateGrowthScore(),
+      score: calculateGrowthScore(investmentSnapshots, startDate, endDate),
       tone: "violet",
     },
   };
@@ -109,6 +125,56 @@ function calculateBudgetScore() {
   return null;
 }
 
-function calculateGrowthScore() {
-  return null;
+function calculateGrowthScore(
+  snapshots: DashboardInvestmentHoldingSnapshot[],
+  startDate: Date,
+  endDate: Date,
+) {
+  const portfolioValuesByDate = new Map<string, number>();
+
+  for (const snapshot of snapshots) {
+    const snapshotDate = snapshot.snapshotDate.toISOString();
+    const currentValue = portfolioValuesByDate.get(snapshotDate) ?? 0;
+
+    portfolioValuesByDate.set(
+      snapshotDate,
+      currentValue + snapshot.institutionValue,
+    );
+  }
+
+  const datedPortfolioValues = Array.from(portfolioValuesByDate.entries())
+    .map(([snapshotDate, value]) => ({
+      snapshotDate: new Date(snapshotDate),
+      value,
+    }))
+    .sort(
+      (first, second) =>
+        first.snapshotDate.getTime() - second.snapshotDate.getTime(),
+    );
+
+  if (datedPortfolioValues.length < 2) {
+    return 50;
+  }
+
+  const startingPortfolio =
+    datedPortfolioValues
+      .filter((portfolio) => portfolio.snapshotDate <= startDate)
+      .at(-1) ?? datedPortfolioValues[0];
+  const endingPortfolio = datedPortfolioValues
+    .filter((portfolio) => portfolio.snapshotDate < endDate)
+    .at(-1);
+
+  if (!endingPortfolio || startingPortfolio === endingPortfolio) {
+    return 50;
+  }
+
+  if (startingPortfolio.value <= 0) {
+    return 50;
+  }
+
+  const growthRate =
+    (endingPortfolio.value - startingPortfolio.value) / startingPortfolio.value;
+  const score = 50 + 50 * Math.tanh(growthRate / 0.03);
+
+  return Math.round(Math.min(100, Math.max(0, score)));
 }
