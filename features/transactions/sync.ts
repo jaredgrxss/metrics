@@ -4,7 +4,7 @@ import { connectDB } from "@/lib/db";
 import { FinancialAccountModel } from "@/lib/db/models/financial_accounts";
 import { PlaidIntegrationModel } from "@/lib/db/models/plaid_integrations";
 import { TransactionModel } from "@/lib/db/models/transactions";
-import { transactionsSync } from "@/lib/plaid";
+import { fetchTransactions } from "@/lib/plaid";
 
 export default async function syncPlaidTransactions(plaidItemId: string) {
   await connectDB();
@@ -32,7 +32,7 @@ export default async function syncPlaidTransactions(plaidItemId: string) {
   let removedCount = 0;
 
   while (hasMore) {
-    const response = await transactionsSync({
+    const response = await fetchTransactions({
       accessToken: integration.plaidAccessToken,
       cursor,
     });

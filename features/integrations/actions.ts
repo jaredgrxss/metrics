@@ -6,9 +6,11 @@ import { headers } from "next/headers";
 import { PlaidIntegrationModel } from "@/lib/db/models/plaid_integrations";
 import { FinancialAccountModel } from "@/lib/db/models/financial_accounts";
 import { connectDB } from "@/lib/db";
-import syncTransactions from "@/features/transactions/sync";
+import syncPlaidTransactions from "@/features/transactions/sync";
+import syncPlaidInvestmentHoldings from "@/features/investments/sync";
+import { Products } from "plaid";
 
-export async function saveIntegration(public_token: string) {
+export async function saveIntegration(publicToken: string) {
   try {
     const auth = await getAuth();
     const session = await auth.api.getSession({
@@ -24,8 +26,9 @@ export async function saveIntegration(public_token: string) {
 
     await connectDB();
 
-    const { access_token, item_id } = await exchangePublicToken(public_token);
+    const { access_token, item_id } = await exchangePublicToken(publicToken);
     const { accounts, item } = await fetchAccounts(access_token);
+    const products = item.products ?? [];
 
     const integration = await PlaidIntegrationModel.findOneAndUpdate(
       {
@@ -39,7 +42,7 @@ export async function saveIntegration(public_token: string) {
           plaidAccessToken: access_token,
           plaidItemId: item_id,
           institutionId: item.institution_id ?? undefined,
-          products: item.products ?? [],
+          products,
         },
         $setOnInsert: {
           connectedAt: new Date(),
@@ -82,12 +85,17 @@ export async function saveIntegration(public_token: string) {
       ),
     );
 
-    // temporarily do transaction syncing syncrhonously,
-    // will move to a async model later
+    // temporarily do syncing syncrhonously, will move to a async model later
     try {
-      await syncTransactions(item_id);
+      if (products.includes(Products.Transactions)) {
+        await syncPlaidTransactions(item_id);
+      }
+
+      if (products.includes(Products.Investments)) {
+        await syncPlaidInvestmentHoldings(item_id);
+      }
     } catch (error) {
-      console.error("An error occurred while syncing transactions.", error);
+      console.error("An error occurred while syncing Plaid data.", error);
     }
 
     return { ok: true, message: "Integration saved successfully" };

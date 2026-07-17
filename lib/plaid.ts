@@ -10,9 +10,17 @@ import {
   PlaidEnvironments,
   Products,
 } from "plaid";
-import type { TransactionsSyncRequest } from "plaid";
+import type {
+  InvestmentsHoldingsGetRequest,
+  TransactionsSyncRequest,
+} from "plaid";
 
 type PlaidEnvironment = keyof typeof PlaidEnvironments;
+export type PlaidLinkType = "transactions" | "investments";
+
+export function getPlaidLinkType(type?: string): PlaidLinkType {
+  return type === "investments" ? "investments" : "transactions";
+}
 
 function getPlaidClient() {
   const plaidClientId = process.env.PLAID_CLIENT_ID;
@@ -36,24 +44,30 @@ function getPlaidClient() {
   return new PlaidApi(configuration);
 }
 
-export async function createPlaidLinkToken(userId: string) {
+export async function createPlaidLinkToken(
+  userId: string,
+  type: PlaidLinkType = "transactions",
+) {
   const client = getPlaidClient();
 
   const config: LinkTokenCreateRequest = {
     client_name: "Metrics",
     country_codes: [CountryCode.Us],
     language: "en",
-    products: [Products.Transactions],
-    additional_consented_products: [Products.Investments],
+    products:
+      type === "investments" ? [Products.Investments] : [Products.Transactions],
     webhook: process.env.PLAID_WEBHOOK_URL,
     redirect_uri: process.env.PLAID_REDIRECT_URI,
-    transactions: {
-      days_requested: 730,
-    },
     user: {
       client_user_id: userId,
     },
   };
+
+  if (type === "transactions") {
+    config.transactions = {
+      days_requested: 730,
+    };
+  }
 
   const response = await client.linkTokenCreate(config);
 
@@ -89,7 +103,7 @@ export async function fetchAccounts(access_token: string) {
   };
 }
 
-export async function transactionsSync(params: {
+export async function fetchTransactions(params: {
   accessToken: string;
   cursor?: string;
 }) {
@@ -104,4 +118,20 @@ export async function transactionsSync(params: {
   const response = await client.transactionsSync(config);
 
   return response.data;
+}
+
+export async function fetchInvestmentHoldings(params: { accessToken: string }) {
+  const client = getPlaidClient();
+
+  const config: InvestmentsHoldingsGetRequest = {
+    access_token: params.accessToken,
+  };
+
+  const response = await client.investmentsHoldingsGet(config);
+
+  return {
+    accounts: response.data.accounts,
+    holdings: response.data.holdings,
+    securities: response.data.securities,
+  };
 }

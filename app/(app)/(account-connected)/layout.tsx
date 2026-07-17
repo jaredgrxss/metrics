@@ -20,7 +20,7 @@ export default async function AccountConnectedLayout({
   });
 
   if (!integration) {
-    redirect("/connect-account");
+    redirect("/connect-account?type=transactions");
   }
 
   return children;
