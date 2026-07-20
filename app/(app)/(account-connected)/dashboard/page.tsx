@@ -1,6 +1,7 @@
 import requireSession from "@/features/auth/require-session";
 import MetricRing from "@/features/dashboard/components/MetricRing";
 import WeeklySelector from "@/features/dashboard/components/WeeklySelector";
+import Summary from "@/features/dashboard/components/Summary";
 import { getUserMetricsOverview } from "@/features/dashboard/queries";
 import {
   addUtcDays,
@@ -29,6 +30,7 @@ export default async function DashboardPage({
 
   return (
     <section className="flex flex-col px-4 py-1">
+      {/* Weekly Tab */}
       <WeeklySelector selectedDate={selectedDate} />
 
       {/* Overview Widgets */}
@@ -42,6 +44,9 @@ export default async function DashboardPage({
           />
         ))}
       </div>
+
+      {/* AI Summary of Data */}
+      <Summary selectedDate={selectedDate} />
     </section>
   );
 }

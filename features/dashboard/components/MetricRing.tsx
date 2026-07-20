@@ -42,8 +42,8 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="relative size-28 rounded-full bg-linear-to-b from-white to-black/[0.04] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-10px_18px_rgba(0,0,0,0.04),0_16px_30px_rgba(0,0,0,0.12)] md:size-32">
-        <div className="absolute inset-2 rounded-full bg-linear-to-b from-black/[0.04] to-white shadow-[inset_0_2px_6px_rgba(0,0,0,0.12)]" />
+      <div className="relative size-28 rounded-full bg-linear-to-b from-white to-black/4 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-10px_18px_rgba(0,0,0,0.04),0_16px_30px_rgba(0,0,0,0.12)] md:size-32">
+        <div className="absolute inset-2 rounded-full bg-linear-to-b from-black/4 to-white shadow-[inset_0_2px_6px_rgba(0,0,0,0.12)]" />
         <svg
           viewBox="0 0 120 120"
           className="relative size-full -rotate-90"
