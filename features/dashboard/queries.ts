@@ -81,6 +81,120 @@ export async function getUserMetricsOverview(
   };
 }
 
+export async function getDashboardSummaryInput(
+  userId: string,
+  startDate: Date,
+  endDate: Date,
+) {
+  await connectDB();
+
+  const baselineStartDate = addUtcDays(startDate, -56);
+  const investmentStartDate = addUtcDays(startDate, -56);
+
+  const [
+    metrics,
+    currentTransactions,
+    baselineTransactions,
+    investmentSnapshots,
+  ] = await Promise.all([
+    getUserMetricsOverview(userId, startDate, endDate),
+    TransactionModel.find({
+      userId,
+      date: {
+        $gte: startDate,
+        $lt: endDate,
+      },
+      pending: false,
+    })
+      .sort({ date: -1 })
+      .limit(1000)
+      .lean<DashboardTransaction[]>(),
+    TransactionModel.find({
+      userId,
+      date: {
+        $gte: baselineStartDate,
+        $lt: startDate,
+      },
+      pending: false,
+    })
+      .sort({ date: -1 })
+      .limit(1000)
+      .lean<DashboardTransaction[]>(),
+    InvestmentHoldingSnapshotModel.find({
+      userId,
+      snapshotDate: {
+        $gte: investmentStartDate,
+        $lt: endDate,
+      },
+    })
+      .sort({ snapshotDate: -1 })
+      .limit(1000)
+      .lean<DashboardInvestmentHoldingSnapshot[]>(),
+  ]);
+
+  return {
+    period: {
+      startDate: startDate.toISOString(),
+      endDate: endDate.toISOString(),
+      baselineStartDate: baselineStartDate.toISOString(),
+    },
+    metrics,
+    aggregates: {
+      currentSpending: sumSpending(currentTransactions),
+      baselineSpending: sumSpending(baselineTransactions),
+      baselineAverageWeeklySpending: sumSpending(baselineTransactions) / 8,
+      currentSpendingByCategory: sumSpendingByCategory(currentTransactions),
+      baselineSpendingByCategory: sumSpendingByCategory(baselineTransactions),
+    },
+    transactions: {
+      currentPeriod: currentTransactions.map(formatTransactionForSummary),
+      baselinePeriod: baselineTransactions.map(formatTransactionForSummary),
+    },
+    investments: {
+      snapshots: investmentSnapshots.map((snapshot) => ({
+        snapshotDate: snapshot.snapshotDate.toISOString(),
+        accountName: snapshot.accountName,
+        accountType: snapshot.accountType,
+        accountSubtype: snapshot.accountSubtype,
+        securityName: snapshot.securityName,
+        tickerSymbol: snapshot.tickerSymbol,
+        securityType: snapshot.securityType,
+        quantity: snapshot.quantity,
+        institutionPrice: snapshot.institutionPrice,
+        institutionValue: snapshot.institutionValue,
+        costBasis: snapshot.costBasis,
+      })),
+    },
+  };
+}
+
+function formatTransactionForSummary(transaction: DashboardTransaction) {
+  return {
+    date: transaction.date.toISOString(),
+    amount: transaction.amount,
+    merchantName: transaction.merchantName,
+    category: transaction.category,
+    plaidAccountId: transaction.plaidAccountId,
+  };
+}
+
+function sumSpending(transactions: DashboardTransaction[]) {
+  return transactions
+    .filter(isSpendingTransaction)
+    .reduce((total, transaction) => total + transaction.amount, 0);
+}
+
+function sumSpendingByCategory(transactions: DashboardTransaction[]) {
+  return transactions
+    .filter(isSpendingTransaction)
+    .reduce<Record<string, number>>((totals, transaction) => {
+      const category = transaction.category ?? "UNCATEGORIZED";
+      totals[category] = (totals[category] ?? 0) + transaction.amount;
+
+      return totals;
+    }, {});
+}
+
 function calculateSpendingScore(
   transactions: DashboardTransaction[],
   startDate: Date,
@@ -115,7 +229,6 @@ function calculateSpendingScore(
   }
 
   const spendingRatio = currentWeekSpending / averageWeeklySpending;
-  console.log(averageWeeklySpending, spendingRatio);
   const score = 100 / (1 + Math.exp(6 * (spendingRatio - 1.15)));
 
   return Math.round(Math.min(100, Math.max(0, score)));
