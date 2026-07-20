@@ -35,6 +35,17 @@ export async function POST(request: Request) {
 
     return Response.json({ ok: true, result });
   } catch (error) {
+    if (
+      error instanceof Error &&
+      error.message.startsWith("Plaid integration not found for item ")
+    ) {
+      return Response.json({
+        ok: true,
+        ignored: true,
+        reason: "unknown_plaid_item",
+      });
+    }
+
     console.error("Failed to sync Plaid webhook data", error);
 
     return Response.json(
