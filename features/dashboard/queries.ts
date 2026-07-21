@@ -132,25 +132,70 @@ export async function getDashboardSummaryInput(
       .lean<DashboardInvestmentHoldingSnapshot[]>(),
   ]);
 
+  const currentSpending = sumSpending(currentTransactions);
+  const baselineSpending = sumSpending(baselineTransactions);
+  const baselineAverageWeeklySpending = baselineSpending / 8;
+  const currentSpendingByCategory = sumSpendingByCategory(currentTransactions);
+  const baselineSpendingByCategory =
+    sumSpendingByCategory(baselineTransactions);
+  const portfolioValues = getPortfolioValuesBySnapshotDate(investmentSnapshots);
+
   return {
     period: {
       startDate: startDate.toISOString(),
       endDate: endDate.toISOString(),
       baselineStartDate: baselineStartDate.toISOString(),
+      view: "week",
+      timezone: "UTC",
+    },
+    analysisGuidance: {
+      spendingScore:
+        "Higher is better. It compares selected-period spending against the user's recent baseline.",
+      budgetScore:
+        "Budget tracking is not configured yet. Do not critique budget adherence.",
+      growthScore:
+        "Higher is better. A score of 50 can mean there is not enough investment history yet.",
+      transfers:
+        "Large transfers may represent money movement rather than consumption. Be careful before describing them as spending.",
+      tone: "Be specific, calm, and useful. Mention numbers only when they explain a pattern.",
     },
     metrics,
     aggregates: {
-      currentSpending: sumSpending(currentTransactions),
-      baselineSpending: sumSpending(baselineTransactions),
-      baselineAverageWeeklySpending: sumSpending(baselineTransactions) / 8,
-      currentSpendingByCategory: sumSpendingByCategory(currentTransactions),
-      baselineSpendingByCategory: sumSpendingByCategory(baselineTransactions),
+      currentSpending,
+      baselineSpending,
+      baselineAverageWeeklySpending,
+      spendingVsBaselinePercent:
+        baselineAverageWeeklySpending > 0
+          ? (currentSpending - baselineAverageWeeklySpending) /
+            baselineAverageWeeklySpending
+          : null,
+      currentSpendingByCategory,
+      baselineSpendingByCategory,
+      categoryDeltas: getCategoryDeltas(
+        currentSpendingByCategory,
+        baselineSpendingByCategory,
+      ),
     },
     transactions: {
       currentPeriod: currentTransactions.map(formatTransactionForSummary),
       baselinePeriod: baselineTransactions.map(formatTransactionForSummary),
     },
     investments: {
+      snapshotCount: portfolioValues.length,
+      portfolioValuesBySnapshotDate: portfolioValues,
+      portfolioChange:
+        portfolioValues.length >= 2
+          ? {
+              startingValue: portfolioValues[0].value,
+              endingValue: portfolioValues.at(-1)?.value,
+              percentChange:
+                portfolioValues[0].value > 0
+                  ? ((portfolioValues.at(-1)?.value ?? 0) -
+                      portfolioValues[0].value) /
+                    portfolioValues[0].value
+                  : null,
+            }
+          : null,
       snapshots: investmentSnapshots.map((snapshot) => ({
         snapshotDate: snapshot.snapshotDate.toISOString(),
         accountName: snapshot.accountName,
@@ -193,6 +238,59 @@ function sumSpendingByCategory(transactions: DashboardTransaction[]) {
 
       return totals;
     }, {});
+}
+
+function getCategoryDeltas(
+  currentByCategory: Record<string, number>,
+  baselineByCategory: Record<string, number>,
+) {
+  const categories = new Set([
+    ...Object.keys(currentByCategory),
+    ...Object.keys(baselineByCategory),
+  ]);
+
+  return Array.from(categories)
+    .map((category) => {
+      const current = currentByCategory[category] ?? 0;
+      const baselineWeeklyAverage = (baselineByCategory[category] ?? 0) / 8;
+
+      return {
+        category,
+        current,
+        baselineWeeklyAverage,
+        difference: current - baselineWeeklyAverage,
+        percentChange:
+          baselineWeeklyAverage > 0
+            ? (current - baselineWeeklyAverage) / baselineWeeklyAverage
+            : null,
+      };
+    })
+    .sort(
+      (first, second) =>
+        Math.abs(second.difference) - Math.abs(first.difference),
+    );
+}
+
+function getPortfolioValuesBySnapshotDate(
+  snapshots: DashboardInvestmentHoldingSnapshot[],
+) {
+  const valuesByDate = new Map<string, number>();
+
+  for (const snapshot of snapshots) {
+    const date = snapshot.snapshotDate.toISOString();
+    valuesByDate.set(
+      date,
+      (valuesByDate.get(date) ?? 0) + snapshot.institutionValue,
+    );
+  }
+
+  return Array.from(valuesByDate.entries())
+    .map(([snapshotDate, value]) => ({ snapshotDate, value }))
+    .sort(
+      (first, second) =>
+        new Date(first.snapshotDate).getTime() -
+        new Date(second.snapshotDate).getTime(),
+    );
 }
 
 function calculateSpendingScore(
