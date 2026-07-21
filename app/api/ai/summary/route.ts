@@ -1,6 +1,8 @@
 import { generateDashboardSummary } from "@/features/dashboard/ai";
 import { getDashboardSummaryInput } from "@/features/dashboard/queries";
 import { getAuth } from "@/lib/auth";
+import { connectDB } from "@/lib/db";
+import { ChatModel } from "@/lib/db/models/chats";
 import {
   addUtcDays,
   parseUtcDateParam,
@@ -26,6 +28,22 @@ export async function GET(request: Request) {
   const weekStart = startOfUtcWeek(selectedDate);
   const weekEnd = addUtcDays(weekStart, 7);
 
+  await connectDB();
+
+  const existingChat = await ChatModel.findOne({
+    userId: session.user.id,
+    startDate: weekStart,
+    endDate: weekEnd,
+  }).lean();
+
+  if (existingChat) {
+    return Response.json({
+      ok: true,
+      summary: existingChat.summary,
+      cached: true,
+    });
+  }
+
   const summaryInput = await getDashboardSummaryInput(
     session.user.id,
     weekStart,
@@ -33,8 +51,23 @@ export async function GET(request: Request) {
   );
   const summary = await generateDashboardSummary(summaryInput);
 
+  await ChatModel.create({
+    userId: session.user.id,
+    startDate: weekStart,
+    endDate: weekEnd,
+    summary,
+    messages: [
+      {
+        role: "assistant",
+        content: summary,
+        createdAt: new Date(),
+      },
+    ],
+  });
+
   return Response.json({
     ok: true,
     summary,
+    cached: false,
   });
 }
