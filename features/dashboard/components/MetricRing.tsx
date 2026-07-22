@@ -13,19 +13,19 @@ type MetricRingProps = {
 
 const gradients = {
   emerald: {
-    from: "#34d399",
-    via: "#10b981",
-    to: "#059669",
+    from: "#6fd8af",
+    via: "#22b98e",
+    to: "#11956f",
   },
   sky: {
-    from: "#38bdf8",
-    via: "#0ea5e9",
-    to: "#0284c7",
+    from: "#8bd4f5",
+    via: "#32a8df",
+    to: "#167fb3",
   },
   violet: {
-    from: "#a78bfa",
-    via: "#8b5cf6",
-    to: "#7c3aed",
+    from: "#d2b6ff",
+    via: "#9b7ae8",
+    to: "#7657d9",
   },
 };
 
@@ -42,8 +42,7 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="relative size-28 rounded-full bg-linear-to-b from-white to-black/4 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-10px_18px_rgba(0,0,0,0.04),0_16px_30px_rgba(0,0,0,0.12)] md:size-32">
-        <div className="absolute inset-2 rounded-full bg-linear-to-b from-black/4 to-white shadow-[inset_0_2px_6px_rgba(0,0,0,0.12)]" />
+      <div className="relative size-28 rounded-full drop-shadow-[0_14px_26px_rgba(42,36,28,0.10)] md:size-32">
         <svg
           viewBox="0 0 120 120"
           className="relative size-full -rotate-90"
@@ -58,31 +57,24 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
               y2="120"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor={gradient.to} />
+              <stop offset="0%" stopColor={gradient.from} />
               <stop offset="52%" stopColor={gradient.via} />
-              <stop offset="100%" stopColor={gradient.from} />
+              <stop offset="100%" stopColor={gradient.to} />
             </linearGradient>
           </defs>
           <circle
             cx="60"
             cy="60"
             r={radius}
-            strokeWidth="8"
-            className="fill-none stroke-black/12"
-          />
-          <circle
-            cx="60"
-            cy="60"
-            r={radius - 8}
-            strokeWidth="1"
-            className="fill-none stroke-white"
+            strokeWidth="9"
+            className="fill-none stroke-black/10"
           />
           {hasScore && (
             <motion.circle
               cx="60"
               cy="60"
               r={radius}
-              strokeWidth="8"
+              strokeWidth="9"
               strokeLinecap="round"
               strokeDasharray={circumference}
               initial={{ strokeDashoffset: circumference }}
@@ -95,8 +87,8 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
         </svg>
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex size-[4.7rem] flex-col items-center justify-center rounded-full bg-linear-to-b from-white to-black/[0.02] shadow-[inset_0_2px_5px_rgba(0,0,0,0.12),0_1px_0_rgba(255,255,255,0.95)] md:size-20">
-            <p className="text-2xl font-semibold tracking-tight text-black md:text-3xl">
+          <div className="flex size-[4.6rem] flex-col items-center justify-center rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_1px_rgba(23,22,20,0.06),0_8px_24px_rgba(42,36,28,0.08)] md:size-[4.9rem]">
+            <p className="text-2xl font-semibold tracking-[-0.04em] text-black md:text-3xl">
               {hasScore ? normalizedScore : "--"}
             </p>
             {hasScore && (
@@ -106,7 +98,7 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
         </div>
       </div>
 
-      <p className="mt-3 text-sm font-semibold text-black md:text-base">
+      <p className="mt-3 text-sm font-semibold tracking-[-0.02em] text-black md:text-base">
         {label}
       </p>
     </div>
