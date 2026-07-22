@@ -8,6 +8,9 @@ import {
   parseUtcDateParam,
   startOfUtcWeek,
 } from "@/lib/date-utils";
+import { Suspense } from "react";
+import DashboardTiles from "@/features/dashboard/components/DashboardTiles";
+import DashboardTilesSkeleton from "@/features/dashboard/components/DashboardTilesSkeleton";
 
 export default async function DashboardPage({
   searchParams,
@@ -47,6 +50,14 @@ export default async function DashboardPage({
 
       {/* AI Summary of Data */}
       <Summary selectedDate={selectedDate} />
+
+      <Suspense fallback={<DashboardTilesSkeleton />}>
+        <DashboardTiles
+          userId={session.user.id}
+          startDate={weekStart}
+          endDate={weekEnd}
+        />
+      </Suspense>
     </section>
   );
 }
