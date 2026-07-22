@@ -389,3 +389,9 @@ function calculateGrowthScore(
 
   return Math.round(Math.min(100, Math.max(0, score)));
 }
+
+export async function getDashboardTiles(
+  userId: string,
+  startDate: Date,
+  endDate: Date,
+) {}
