@@ -4,7 +4,6 @@ type TileProps = {
   title: string;
   value: string;
   meta?: string;
-  badge?: string;
   trend?: string;
   tone?: TileTone;
   wide?: boolean;
@@ -37,7 +36,6 @@ export default function Tile({
   title,
   value,
   meta,
-  badge,
   trend,
   tone = "neutral",
   wide = false,
@@ -52,25 +50,17 @@ export default function Tile({
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,rgba(255,255,255,0.9),transparent_30%),linear-gradient(135deg,rgba(23,22,20,0.035),transparent_38%)]" />
 
-      <div className="relative flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-2">
-          <span
-            className={`mt-1.5 size-1.5 shrink-0 rounded-full ${styles.dot}`}
-            aria-hidden="true"
-          />
-          <h2 className="text-xs font-semibold leading-4 tracking-[0.01em] text-black/58">
-            {title}
-          </h2>
-        </div>
-
-        {badge && (
-          <span className="shrink-0 rounded-full border border-black/10 bg-white/70 px-2 py-1 text-[11px] font-semibold leading-none text-black/50">
-            {badge}
-          </span>
-        )}
+      <div className="relative flex items-center gap-2">
+        <span
+          className={`size-1.5 shrink-0 rounded-full ${styles.dot}`}
+          aria-hidden="true"
+        />
+        <h2 className="text-sm font-semibold leading-5 tracking-[-0.02em] text-black/62">
+          {title}
+        </h2>
       </div>
 
-      <div className="relative mt-6">
+      <div className="relative mt-4">
         <p className="text-3xl font-semibold leading-none tracking-[-0.06em] text-black">
           {value}
         </p>
