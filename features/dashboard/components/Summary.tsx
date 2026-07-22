@@ -10,7 +10,7 @@ type SummaryProps = {
 
 function SummarySkeleton() {
   return (
-    <section className="mx-auto mt-6 w-full max-w-md rounded-xl border border-black/10 bg-white shadow-md p-4">
+    <section className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-black/10 bg-white p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_rgba(0,0,0,0.06)]">
       <div className="space-y-2">
         <div className="h-3 w-full animate-pulse rounded bg-gray-200" />
         <div className="h-3 w-11/12 animate-pulse rounded bg-gray-200" />
@@ -52,14 +52,14 @@ export default function Summary({ selectedDate }: SummaryProps) {
 
   if (error) {
     return (
-      <section className="mx-auto mt-6 w-full max-w-md rounded-xl border border-black/10 shadow-md p-4">
+      <section className="mx-auto mt-6 w-full max-w-md rounded-2xl border border-black/10 bg-white p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_rgba(0,0,0,0.06)]">
         <p className="text-sm leading-6 text-black/45">{error}</p>
       </section>
     );
   }
 
   return (
-    <section className="relative mx-auto mt-6 w-full max-w-sm rounded-xl border border-black/10 shadow-md pl-4 py-2 pr-5">
+    <section className="relative mx-auto mt-6 w-full max-w-sm rounded-2xl border border-black/10 bg-white py-2 pl-4 pr-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_rgba(0,0,0,0.06)]">
       <button
         type="button"
         aria-label="Expand summary"
