@@ -1,11 +1,24 @@
 "use client";
 
-import { formatUtcDateParam } from "@/lib/date-utils";
+import {
+  addUtcDays,
+  formatUtcDateParam,
+  formatUtcMonthDay,
+  startOfUtcWeek,
+} from "@/lib/date-utils";
 import { useEffect, useState } from "react";
 import { Maximize2 } from "lucide-react";
+import ChatWindow from "./ChatWindow";
+import type { ChatWindowMessage } from "./ChatWindow";
 
 type SummaryProps = {
   selectedDate: Date;
+};
+
+type DashboardChat = {
+  id: string;
+  summary: string;
+  messages: ChatWindowMessage[];
 };
 
 function SummarySkeleton() {
@@ -22,22 +35,30 @@ function SummarySkeleton() {
 }
 
 export default function Summary({ selectedDate }: SummaryProps) {
-  const [summary, setSummary] = useState<string | null>(null);
+  const [chat, setChat] = useState<DashboardChat | null>(null);
+  const [chatWindowOpen, setChatWindowOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const selectedWeek = formatUtcDateParam(selectedDate);
+  const weekStart = startOfUtcWeek(selectedDate);
+  const weekEnd = addUtcDays(weekStart, 6);
+  const periodLabel = `${formatUtcMonthDay(weekStart)} - ${formatUtcMonthDay(weekEnd)}`;
 
   useEffect(() => {
     async function loadSummary() {
       try {
         setError(null);
         setLoading(true);
-        setSummary(null);
+        setChat(null);
 
         const res = await fetch(`/api/ai/summary?week=${selectedWeek}`);
-        const data = await res.json();
-        setSummary(data.summary);
+        if (!res.ok) {
+          throw new Error("Failed to load summary chat");
+        }
+
+        const data = (await res.json()) as { chat: DashboardChat };
+        setChat(data.chat);
       } catch (err) {
         console.error(err);
         setError("Summary data not available...");
@@ -63,14 +84,24 @@ export default function Summary({ selectedDate }: SummaryProps) {
       <button
         type="button"
         aria-label="Expand summary"
+        onClick={() => setChatWindowOpen(true)}
         className="absolute right-1 top-1 rounded-full p-1 text-black/35 transition hover:bg-black/5 hover:text-black"
       >
         <Maximize2 className="size-3" />
       </button>
 
       <p className="line-clamp-4 max-w-full pr-1 text-xs leading-6 text-black/65">
-        {summary}
+        {chat?.summary}
       </p>
+
+      {chatWindowOpen && chat && (
+        <ChatWindow
+          chatId={chat.id}
+          messages={chat.messages}
+          periodLabel={periodLabel}
+          onClose={() => setChatWindowOpen(false)}
+        />
+      )}
     </section>
   );
 }
