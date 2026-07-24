@@ -10,6 +10,28 @@ import {
 } from "@/lib/date-utils";
 import { headers } from "next/headers";
 
+type SummaryChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+  createdAt: Date;
+};
+
+function serializeChat(chat: {
+  _id: unknown;
+  summary: string;
+  messages: SummaryChatMessage[];
+}) {
+  return {
+    id: String(chat._id),
+    summary: chat.summary,
+    messages: chat.messages.map((message) => ({
+      role: message.role,
+      content: message.content,
+      createdAt: new Date(message.createdAt).toISOString(),
+    })),
+  };
+}
+
 export async function GET(request: Request) {
   const auth = await getAuth();
   const session = await auth.api.getSession({
@@ -39,7 +61,7 @@ export async function GET(request: Request) {
   if (existingChat) {
     return Response.json({
       ok: true,
-      summary: existingChat.summary,
+      chat: serializeChat(existingChat),
       cached: true,
     });
   }
@@ -49,9 +71,9 @@ export async function GET(request: Request) {
     weekStart,
     weekEnd,
   );
-  const summary = await generateDashboardSummary(summaryInput);
+  const { summary, chatIntro } = await generateDashboardSummary(summaryInput);
 
-  await ChatModel.create({
+  const chat = await ChatModel.create({
     userId: session.user.id,
     startDate: weekStart,
     endDate: weekEnd,
@@ -59,7 +81,7 @@ export async function GET(request: Request) {
     messages: [
       {
         role: "assistant",
-        content: summary,
+        content: chatIntro,
         createdAt: new Date(),
       },
     ],
@@ -67,7 +89,7 @@ export async function GET(request: Request) {
 
   return Response.json({
     ok: true,
-    summary,
+    chat: serializeChat(chat),
     cached: false,
   });
 }
