@@ -251,18 +251,17 @@ export async function getDashboardTiles(
 
 export async function getRecurringTransactionsTile(
   userId: string,
-  startDate: Date,
-  endDate: Date,
+  asOfDate: Date,
 ): Promise<RecurringTransactionCandidate[]> {
   await connectDB();
-  const baselineStartDate = addUtcDays(startDate, -56);
-  const lookback = await TransactionModel.find({
+  // lookback 3 months for recurring transactions
+  const baselineStartDate = addUtcDays(asOfDate, -90);
+  const transactions = await TransactionModel.find({
     userId,
     date: {
       $gte: baselineStartDate,
-      $lt: endDate,
+      $lt: asOfDate,
     },
   });
-  const nonDepositoryTransactions = lookback.filter(isSpendingTransaction);
   return [];
 }
