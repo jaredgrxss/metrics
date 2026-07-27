@@ -149,6 +149,12 @@ export async function getDashboardSummaryInput(
   const baselineSpendingByCategory =
     sumSpendingByCategory(baselineTransactions);
   const portfolioValues = getPortfolioValuesBySnapshotDate(investmentSnapshots);
+  const currentSpendingTransactions = currentTransactions.filter(
+    isSpendingTransaction,
+  );
+  const baselineSpendingTransactions = baselineTransactions.filter(
+    isSpendingTransaction,
+  );
 
   return {
     period: {
@@ -187,8 +193,12 @@ export async function getDashboardSummaryInput(
       ),
     },
     transactions: {
-      currentPeriod: currentTransactions.map(formatTransactionForSummary),
-      baselinePeriod: baselineTransactions.map(formatTransactionForSummary),
+      currentPeriod: currentSpendingTransactions.map(
+        formatTransactionForSummary,
+      ),
+      baselinePeriod: baselineSpendingTransactions.map(
+        formatTransactionForSummary,
+      ),
     },
     investments: {
       snapshotCount: portfolioValues.length,

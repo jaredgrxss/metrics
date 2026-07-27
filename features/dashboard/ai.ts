@@ -12,7 +12,7 @@ type DashboardSummaryResponse = {
   chatIntro: string;
 };
 
-export async function generateDashboardSummary(input: DashboardSummaryInput) {
+export async function generateAISummary(input: DashboardSummaryInput) {
   if (!process.env.OPENAI_API_KEY) {
     throw new Error("OPENAI_API_KEY is required to generate dashboard summary");
   }
