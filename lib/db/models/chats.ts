@@ -18,6 +18,8 @@ export type Chat = {
   endDate: Date;
   summary: string;
   messages: ChatMessage[];
+  createdAt: Date;
+  updatedAt: Date;
 };
 
 const ChatSchema = new Schema<Chat>(
