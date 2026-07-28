@@ -1,8 +1,4 @@
-type RecurringTransactionPreview = {
-  dateLabel: string;
-  merchantName: string;
-  amount: string;
-};
+import type { RecurringTransactionPreview } from "@/features/dashboard/calculations/recurring";
 
 type RecurringTransactionsTileProps = {
   total: string;

@@ -23,11 +23,6 @@ const settingActions = [
     href: "",
   },
   {
-    title: "Categories",
-    description: "Manage transaction rules and category preferences",
-    href: "",
-  },
-  {
     title: "Export data",
     description: "Download transactions and account activity",
     href: "",
