@@ -35,30 +35,9 @@ export default async function DashboardTiles({
         />
       ))}
       <RecurringTransactionsTile
-        total="$182"
-        meta="Closest expected repeat charges"
-        transactions={[
-          {
-            dateLabel: "Jul 29",
-            merchantName: "Netflix",
-            amount: "$22.99",
-          },
-          {
-            dateLabel: "Aug 1",
-            merchantName: "iCloud",
-            amount: "$9.99",
-          },
-          {
-            dateLabel: "Aug 3",
-            merchantName: "Spotify",
-            amount: "$11.99",
-          },
-          {
-            dateLabel: "Aug 8",
-            merchantName: "Figma",
-            amount: "$15.00",
-          },
-        ]}
+        total={recurringTransactions.total}
+        meta={recurringTransactions.meta}
+        transactions={recurringTransactions.transactions}
       />
     </div>
   );

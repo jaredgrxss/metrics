@@ -18,7 +18,7 @@ import {
 } from "@/features/dashboard/calculations/tiles";
 import {
   calculateRecurringTransactions,
-  type RecurringTransactionCandidate,
+  type RecurringTransactionTileData,
 } from "@/features/dashboard/calculations/recurring";
 import { connectDB } from "@/lib/db";
 import { InvestmentHoldingSnapshotModel } from "@/lib/db/models/investment_holdings_snapshots";
@@ -252,16 +252,18 @@ export async function getDashboardTiles(
 export async function getRecurringTransactionsTile(
   userId: string,
   asOfDate: Date,
-): Promise<RecurringTransactionCandidate[]> {
+): Promise<RecurringTransactionTileData> {
   await connectDB();
-  // lookback 3 months for recurring transactions
-  const baselineStartDate = addUtcDays(asOfDate, -90);
+  // lookback 6 months for recurring transactions
+  const baselineStartDate = addUtcDays(asOfDate, -180);
   const transactions = await TransactionModel.find({
     userId,
     date: {
       $gte: baselineStartDate,
       $lt: asOfDate,
     },
-  });
-  return [];
+    pending: false,
+  }).lean<DashboardTransaction[]>();
+
+  return calculateRecurringTransactions(transactions);
 }
