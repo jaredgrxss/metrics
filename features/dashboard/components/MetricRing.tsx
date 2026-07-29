@@ -42,7 +42,7 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
 
   return (
     <div className="flex w-full flex-col items-center">
-      <div className="relative size-28 rounded-full drop-shadow-[0_14px_26px_rgba(42,36,28,0.10)] md:size-32">
+      <div className="relative size-28 md:size-35 rounded-full drop-shadow-[0_14px_26px_rgba(42,36,28,0.10)]">
         <svg
           viewBox="0 0 120 120"
           className="relative size-full -rotate-90"
@@ -87,7 +87,7 @@ export default function MetricRing({ label, score, tone }: MetricRingProps) {
         </svg>
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="flex size-[4.6rem] flex-col items-center justify-center rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_1px_rgba(23,22,20,0.06),0_8px_24px_rgba(42,36,28,0.08)] md:size-[4.9rem]">
+          <div className="flex size-[4.6rem] md:size-[5rem] flex-col items-center justify-center rounded-full bg-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_1px_rgba(23,22,20,0.06),0_8px_24px_rgba(42,36,28,0.08)] md:size-[4.9rem]">
             <p className="text-2xl font-semibold tracking-[-0.04em] text-black md:text-3xl">
               {hasScore ? normalizedScore : "--"}
             </p>

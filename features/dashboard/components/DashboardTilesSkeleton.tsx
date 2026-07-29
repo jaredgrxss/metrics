@@ -21,10 +21,13 @@ function TileSkeleton({ wide = false }: { wide?: boolean }) {
 
 export default function DashboardTilesSkeleton() {
   return (
-    <div className="mx-auto mt-5 grid w-full max-w-md grid-cols-2 gap-3 pb-6">
+    <div className="mx-auto md:mx-0 mt-5 grid w-full max-w-md md:max-w-none grid-cols-3 gap-3 pb-6">
       <TileSkeleton />
       <TileSkeleton />
-      <TileSkeleton wide />
+      <TileSkeleton />
+      <TileSkeleton />
+      <TileSkeleton />
+      <TileSkeleton />
     </div>
   );
 }

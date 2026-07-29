@@ -21,7 +21,7 @@ export default function WeeklySelector({ selectedDate }: WeeklySelectorProps) {
     formatUtcDateParam(weekStart) === formatUtcDateParam(currentWeekStart);
 
   return (
-    <div className="mx-auto flex items-center justify-center gap-x-2 rounded-xl border border-black/10 bg-white px-1 py-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_24px_rgba(0,0,0,0.055)]">
+    <div className="mx-auto md:h-10 flex items-center justify-center gap-x-2 rounded-xl border border-black/10 bg-white px-1 py-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_24px_rgba(0,0,0,0.055)]">
       <Link
         href={`/dashboard?week=${formatUtcDateParam(previousWeek)}`}
         className="flex size-7 items-center justify-center rounded-full text-black/65 transition-colors hover:bg-black/[0.04] hover:text-black"
