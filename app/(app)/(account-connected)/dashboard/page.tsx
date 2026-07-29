@@ -42,7 +42,7 @@ export default async function DashboardPage({
         <WeeklySelector selectedDate={selectedDate} />
       </div>
 
-      <div className="md:flex md:flex-1 md:gap-x-5">
+      <div className="md:flex md:flex-1 md:gap-x-5 md:items-center">
         {/* Overview Widgets */}
         <div className="mx-auto grid w-full max-w-md grid-cols-3 justify-items-center gap-3 pt-3 md:flex md:max-w-xl md:mx-0 md:border md:border-black/10 md:p-5 md:mt-2 md:rounded-2xl md:bg-white">
           {Object.values(overview).map((metric) => (

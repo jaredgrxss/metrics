@@ -30,11 +30,13 @@ export default function ChatWindow({
     >
       <section className="flex h-full w-full flex-col bg-white">
         <header className="flex shrink-0 items-center justify-between border-b border-black/10 px-4 py-3">
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold tracking-[-0.02em]">
+          <div className="min-w-0 md:mx-auto">
+            <p className="truncate text-sm md:text-lg md:text-center font-semibold tracking-[-0.02em]">
               {periodLabel}
             </p>
-            <p className="text-xs text-black/40">Context-aware chat</p>
+            <p className="text-xs md:text-base md:text-center text-black/40">
+              Ask about this week
+            </p>
           </div>
 
           <button
@@ -43,11 +45,11 @@ export default function ChatWindow({
             onClick={onClose}
             className="flex size-9 items-center justify-center rounded-full text-black/45 transition hover:bg-black/[0.04] hover:text-black"
           >
-            <X className="size-4" />
+            <X className="size-4 cursor-pointer" />
           </button>
         </header>
 
-        <div className="flex-1 space-y-7 overflow-y-auto px-5 pb-6 pt-5">
+        <div className="flex-1 space-y-7 md:mx-20 overflow-y-auto px-5 pb-6 pt-5">
           {messages.map((message) => {
             const isUser = message.role === "user";
 
@@ -66,7 +68,7 @@ export default function ChatWindow({
 
             return (
               <div key={`${message.role}-${message.createdAt}`}>
-                <div className="max-w-[38rem] text-[15px] leading-7 tracking-[-0.01em] text-black/72">
+                <div className="max-w-[38rem] text-[15px] md:text-[17px] leading-7 tracking-[-0.01em] text-black/72">
                   <ReactMarkdown
                     components={{
                       p: ({ children }) => (
