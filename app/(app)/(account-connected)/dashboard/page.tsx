@@ -32,24 +32,32 @@ export default async function DashboardPage({
   );
 
   return (
-    <section className="flex flex-col px-4 py-1">
+    <section className="flex flex-col px-4 py-1 md:py-5">
       {/* Weekly Tab */}
-      <WeeklySelector selectedDate={selectedDate} />
-
-      {/* Overview Widgets */}
-      <div className="mx-auto grid w-full max-w-md grid-cols-3 justify-items-center gap-3 pt-3">
-        {Object.values(overview).map((metric) => (
-          <MetricRing
-            key={metric.label}
-            score={metric.score}
-            label={metric.label}
-            tone={metric.tone}
-          />
-        ))}
+      <div className="flex md:max-w-xl md:items-center">
+        <div className="hidden md:flex md:flex-col">
+          <h1 className="font-bold text-3xl">Dashboard</h1>
+          <p className="text-black/30">A snapshot of your week so far</p>
+        </div>
+        <WeeklySelector selectedDate={selectedDate} />
       </div>
 
-      {/* AI Summary of Data */}
-      <Summary selectedDate={selectedDate} />
+      <div className="md:flex md:flex-1 md:gap-x-5">
+        {/* Overview Widgets */}
+        <div className="mx-auto grid w-full max-w-md grid-cols-3 justify-items-center gap-3 pt-3 md:flex md:max-w-xl md:mx-0 md:border md:border-black/10 md:p-5 md:mt-2 md:rounded-2xl md:bg-white">
+          {Object.values(overview).map((metric) => (
+            <MetricRing
+              key={metric.label}
+              score={metric.score}
+              label={metric.label}
+              tone={metric.tone}
+            />
+          ))}
+        </div>
+
+        {/* AI Summary of Data */}
+        <Summary selectedDate={selectedDate} />
+      </div>
 
       <Suspense fallback={<DashboardTilesSkeleton />}>
         <DashboardTiles

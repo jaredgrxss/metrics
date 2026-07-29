@@ -80,7 +80,7 @@ export default function Summary({ selectedDate }: SummaryProps) {
   }
 
   return (
-    <section className="relative mx-auto mt-6 w-full max-w-sm rounded-2xl border border-black/10 bg-white py-2 pl-4 pr-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_rgba(0,0,0,0.06)]">
+    <section className="relative mx-auto md:mx-none mt-6 md:mt-2 w-full max-w-sm md:max-w-none rounded-2xl border border-black/10 bg-white py-2 pl-4 pr-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_38px_rgba(0,0,0,0.06)]">
       <button
         type="button"
         aria-label="Expand summary"
@@ -90,7 +90,7 @@ export default function Summary({ selectedDate }: SummaryProps) {
         <Maximize2 className="size-3" />
       </button>
 
-      <p className="line-clamp-4 max-w-full pr-1 text-xs leading-6 text-black/65">
+      <p className="line-clamp-4 max-w-full pr-1 text-xs md:text-lg md:line-clamp-8 leading-6 text-black/65">
         {chat?.summary}
       </p>
 
