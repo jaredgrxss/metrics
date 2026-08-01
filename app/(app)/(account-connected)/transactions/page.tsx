@@ -1,6 +1,7 @@
 import requireSession from "@/features/auth/require-session";
 import TransactionsTable from "@/features/transactions/components/table/TransactionsTable";
 import SpendingCategories from "@/features/transactions/components/spending-categories";
+import { Separator } from "@/components/ui/separator";
 import {
   columns,
   Payment,
@@ -25,10 +26,19 @@ export default async function TransactionsPage() {
   }));
 
   return (
-    <section className="flex flex-col my-2 mx-2">
-      <h1 className="font-bold text-xl">Transactions</h1>
-      <p className="text-black/30 text-xs">Explore your spending history</p>
+    <section className="flex flex-col my-5 mx-2 gap-y-5">
+      <div>
+        <h1 className="font-bold text-xl">Transactions</h1>
+        <p className="text-black/30 text-xs">Explore your spending history</p>
+      </div>
       <TransactionsTable columns={columns} data={payments} />
+      <Separator />
+      <div>
+        <h1 className="font-bold text-xl">Top Categories</h1>
+        <p className="text-black/30 text-xs">
+          See where your spending is concentrated
+        </p>
+      </div>
       <SpendingCategories transactions={spendingTransactions} />
     </section>
   );
