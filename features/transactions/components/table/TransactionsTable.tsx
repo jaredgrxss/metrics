@@ -23,7 +23,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 import { useState } from "react";
-import { Separator } from "@/components/ui/separator";
 
 type TransactionsTableProps<TData, TValue> = {
   columns: ColumnDef<TData, TValue>[];
@@ -53,8 +52,8 @@ export default function TransactionsTable<TData, TValue>({
   });
 
   return (
-    <div>
-      <div className="flex items-center mt-5 mb-3">
+    <div className="space-y-2">
+      <div className="flex items-center">
         <Input
           placeholder="Filter by merchant..."
           value={
@@ -116,8 +115,9 @@ export default function TransactionsTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
+      <div className="flex items-center justify-end space-x-2">
         <Button
+          className="cursor-pointer"
           variant="outline"
           size="sm"
           onClick={() => table.previousPage()}
@@ -126,6 +126,7 @@ export default function TransactionsTable<TData, TValue>({
           Previous
         </Button>
         <Button
+          className="cursor-pointer"
           variant="outline"
           size="sm"
           onClick={() => table.nextPage()}
@@ -134,7 +135,6 @@ export default function TransactionsTable<TData, TValue>({
           Next
         </Button>
       </div>
-      <Separator />
     </div>
   );
 }
