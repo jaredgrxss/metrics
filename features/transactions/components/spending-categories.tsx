@@ -58,7 +58,10 @@ export default function SpendingCategories({
       <Carousel className="w-full min-w-0">
         <CarouselContent>
           {categories.map((category, index: number) => (
-            <CarouselItem key={index}>
+            <CarouselItem
+              className="sm:basis-1/2 md:basis-1/3 lg:basis-1/5"
+              key={index}
+            >
               <div className="p-1">
                 <Card>
                   <CardContent className="flex flex-col min-h-45">
@@ -106,7 +109,7 @@ export default function SpendingCategories({
             </CarouselItem>
           ))}
         </CarouselContent>
-        <div className="mt-3 flex justify-center gap-2">
+        <div className="mt-3 flex justify-center gap-2 lg:hidden">
           <CarouselPrevious className="static m-0" />
           <CarouselNext className="static m-0" />
         </div>
