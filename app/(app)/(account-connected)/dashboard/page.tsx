@@ -1,7 +1,7 @@
 import requireSession from "@/features/auth/require-session";
-import MetricRing from "@/features/dashboard/components/MetricRing";
-import WeeklySelector from "@/features/dashboard/components/WeeklySelector";
-import Summary from "@/features/dashboard/components/Summary";
+import MetricRing from "@/features/dashboard/components/metric-ring";
+import WeeklySelector from "@/features/dashboard/components/weekly-selector";
+import Summary from "@/features/dashboard/components/summary";
 import { getUserMetricsOverview } from "@/features/dashboard/queries";
 import {
   addUtcDays,
@@ -9,8 +9,8 @@ import {
   startOfUtcWeek,
 } from "@/lib/date-utils";
 import { Suspense } from "react";
-import DashboardTiles from "@/features/dashboard/components/DashboardTiles";
-import DashboardTilesSkeleton from "@/features/dashboard/components/DashboardTilesSkeleton";
+import DashboardTiles from "@/features/dashboard/components/dashboard-tiles";
+import DashboardTilesSkeleton from "@/features/dashboard/components/dashboard-tiles-skeleton";
 
 export default async function DashboardPage({
   searchParams,

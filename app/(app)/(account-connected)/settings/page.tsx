@@ -1,5 +1,5 @@
 import requireSession from "@/features/auth/require-session";
-import SettingsAction from "@/features/settings/components/SettingsAction";
+import SettingsAction from "@/features/settings/components/settings-action";
 
 const settingActions = [
   {

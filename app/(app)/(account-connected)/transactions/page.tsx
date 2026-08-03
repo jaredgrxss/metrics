@@ -1,5 +1,5 @@
 import requireSession from "@/features/auth/require-session";
-import TransactionsTable from "@/features/transactions/components/table/TransactionsTable";
+import TransactionsTable from "@/features/transactions/components/table/transactions-table";
 import SpendingCategories from "@/features/transactions/components/spending-categories";
 import { Separator } from "@/components/ui/separator";
 import {

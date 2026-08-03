@@ -1,5 +1,5 @@
 import requireSession from "@/features/auth/require-session";
-import { FinancialAccountConnect } from "@/features/integrations/components/FinancialAccountConnect";
+import { FinancialAccountConnect } from "@/features/integrations/components/financial-account-connect";
 import { createPlaidLinkToken, getPlaidLinkType } from "@/lib/plaid";
 
 export default async function ConnectAccountPage({

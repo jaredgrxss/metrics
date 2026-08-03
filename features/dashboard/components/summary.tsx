@@ -8,8 +8,8 @@ import {
 } from "@/lib/date-utils";
 import { useEffect, useState } from "react";
 import { Maximize2 } from "lucide-react";
-import ChatWindow from "./ChatWindow";
-import type { ChatWindowMessage } from "./ChatWindow";
+import ChatWindow from "./chat-window";
+import type { ChatWindowMessage } from "./chat-window";
 
 type SummaryProps = {
   selectedDate: Date;

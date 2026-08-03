@@ -1,4 +1,4 @@
-import type { MetricRingTone } from "@/features/dashboard/components/MetricRing";
+import type { MetricRingTone } from "@/features/dashboard/components/metric-ring";
 import type { InvestmentHoldingSnapshot } from "@/lib/db/models/investment_holdings_snapshots";
 import type { Transaction } from "@/lib/db/models/transactions";
 import { addUtcDays } from "@/lib/date-utils";
