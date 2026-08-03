@@ -3,7 +3,7 @@ import {
   getDashboardTiles,
   getRecurringTransactionsTile,
 } from "@/features/dashboard/queries";
-import RecurringTransactionsTile from "./RecurringTransactionsTile";
+import RecurringTransactionsTile from "./recurring-transactions-tile";
 
 type DashboardTilesProps = {
   userId: string;

@@ -16,6 +16,13 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import {
+  ChartNoAxesCombined,
+  CreditCard,
+  Landmark,
+  LayoutDashboard,
+  PiggyBank,
+} from "lucide-react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -25,24 +32,29 @@ const navigationItems = {
     {
       to: "/dashboard",
       name: "Dashboard",
+      icon: LayoutDashboard,
     },
     {
       to: "/transactions",
       name: "Transactions",
+      icon: CreditCard,
     },
     {
       to: "/budgets",
       name: "Budgets",
+      icon: PiggyBank,
     },
   ],
   portfolio: [
     {
       to: "/investments",
       name: "Investments",
+      icon: ChartNoAxesCombined,
     },
     {
       to: "/accounts",
       name: "Accounts",
+      icon: Landmark,
     },
   ],
 };
@@ -61,23 +73,29 @@ export default function AppSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel className="text-base">Overview</SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {navigationItems.overview.map((navItem) => (
-                <SidebarMenuItem key={navItem.to}>
-                  <SidebarMenuButton
-                    render={
-                      <Link
-                        href={navItem.to}
-                        onClick={() => setOpenMobile(false)}
-                      />
-                    }
-                    isActive={pathname === navItem.to}
-                    tooltip={navItem.name}
-                  >
-                    <span>{navItem.name}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+            <SidebarMenu className="">
+              {navigationItems.overview.map((navItem) => {
+                const Icon = navItem.icon;
+                return (
+                  <SidebarMenuItem key={navItem.to}>
+                    <SidebarMenuButton
+                      size="lg"
+                      className="gap-3 px-3 text-base text-black/45 [&_svg]:size-5"
+                      render={
+                        <Link
+                          href={navItem.to}
+                          onClick={() => setOpenMobile(false)}
+                        />
+                      }
+                      isActive={pathname === navItem.to}
+                      tooltip={navItem.name}
+                    >
+                      <Icon />
+                      <span>{navItem.name}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -85,22 +103,28 @@ export default function AppSidebar() {
           <SidebarGroupLabel className="text-base">Portfolio</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navigationItems.portfolio.map((navItem) => (
-                <SidebarMenuItem key={navItem.to}>
-                  <SidebarMenuButton
-                    render={
-                      <Link
-                        href={navItem.to}
-                        onClick={() => setOpenMobile(false)}
-                      />
-                    }
-                    isActive={pathname === navItem.to}
-                    tooltip={navItem.name}
-                  >
-                    <span>{navItem.name}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {navigationItems.portfolio.map((navItem) => {
+                const Icon = navItem.icon;
+                return (
+                  <SidebarMenuItem key={navItem.to}>
+                    <SidebarMenuButton
+                      size="lg"
+                      className="gap-3 px-3 text-base text-black/45 [&_svg]:size-5"
+                      render={
+                        <Link
+                          href={navItem.to}
+                          onClick={() => setOpenMobile(false)}
+                        />
+                      }
+                      isActive={pathname === navItem.to}
+                      tooltip={navItem.name}
+                    >
+                      <Icon />
+                      <span>{navItem.name}</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
