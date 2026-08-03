@@ -1,6 +1,9 @@
 import requireSession from "@/features/auth/require-session";
 import TransactionsTable from "@/features/transactions/components/table/transactions-table";
 import SpendingCategories from "@/features/transactions/components/spending-categories";
+import TransactionsChart, {
+  type TransactionChartData,
+} from "@/features/transactions/components/transactions-chart";
 import { Separator } from "@/components/ui/separator";
 import {
   columns,
@@ -25,12 +28,21 @@ export default async function TransactionsPage() {
     category: transaction.category ?? "OTHER",
   }));
 
+  const chartTransactions: TransactionChartData[] = transactions.map(
+    (transaction) => ({
+      date: transaction.date.toISOString(),
+      amount: transaction.amount,
+    }),
+  );
+
   return (
     <section className="flex flex-col my-5 mx-2 gap-y-5">
+      <Separator />
       <div>
         <h1 className="font-bold text-xl">Transactions</h1>
         <p className="text-black/30 text-xs">Explore your spending history</p>
       </div>
+      <TransactionsChart transactions={chartTransactions} />
       <TransactionsTable columns={columns} data={payments} />
       <Separator />
       <div>
