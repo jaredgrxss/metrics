@@ -27,7 +27,7 @@ export async function fetchUserTransactions(userId: string) {
       model: FinancialAccountModel,
     })
     .sort({ date: -1, createdAt: -1 })
-    .limit(400)
+    .limit(1000)
     .lean<TransactionWithAccount[]>();
 
   return transactions;
