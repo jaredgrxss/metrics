@@ -28,21 +28,21 @@ export default async function TransactionsPage() {
     category: transaction.category ?? "OTHER",
   }));
 
-  const chartTransactions: TransactionChartData[] = transactions.map(
-    (transaction) => ({
+  const chartTransactions: TransactionChartData[] = transactions
+    .filter((transaction) => !transaction.pending)
+    .map((transaction) => ({
       date: transaction.date.toISOString(),
       amount: transaction.amount,
-    }),
-  );
+    }));
 
   return (
     <section className="flex flex-col my-5 mx-2 gap-y-5">
-      <Separator />
       <div>
         <h1 className="font-bold text-xl">Transactions</h1>
         <p className="text-black/30 text-xs">Explore your spending history</p>
       </div>
       <TransactionsChart transactions={chartTransactions} />
+      <Separator />
       <TransactionsTable columns={columns} data={payments} />
       <Separator />
       <div>
