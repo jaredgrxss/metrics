@@ -5,7 +5,7 @@ import SetupBudget from "@/features/budgets/components/SetupBudget";
 export default async function BudgetsPage() {
   const session = await requireSession();
 
-  const budget = getActiveUserBudget(session.user.id);
+  const budget = await getActiveUserBudget(session.user.id);
 
   if (!budget) return <SetupBudget />;
 
@@ -15,6 +15,9 @@ export default async function BudgetsPage() {
         <h1 className="font-bold text-xl">Budgets</h1>
         <p className="text-black/30 text-xs">Manage your money smarter</p>
       </div>
+      <p className="text-black text-center">
+        We will display your budget shortly!
+      </p>
     </section>
   );
 }
