@@ -1,21 +1,10 @@
 import mongoose from "mongoose";
+import {
+  budgetCategories,
+  type BudgetCategory,
+} from "@/features/budgets/categories";
 
 const { Schema } = mongoose;
-
-type BudgetCategory =
-  | "food"
-  | "shopping"
-  | "entertainment"
-  | "housing"
-  | "transportation"
-  | "travel"
-  | "health"
-  | "personal-care"
-  | "home"
-  | "services"
-  | "giving"
-  | "bank-fees"
-  | "other";
 
 export type Budget = {
   name: string;
@@ -25,8 +14,29 @@ export type Budget = {
   active: boolean;
 };
 
+const BudgetCategorySchema = new Schema<Budget["categories"][number]>(
+  {
+    category: {
+      type: String,
+      enum: budgetCategories.map(({ key }) => key),
+      required: true,
+    },
+    limit: {
+      type: Number,
+      min: 1,
+      required: true,
+    },
+  },
+  { _id: false },
+);
+
 const BudgetSchema = new Schema<Budget>(
   {
+    name: {
+      type: String,
+      required: true,
+      default: "Monthly Budget",
+    },
     userId: {
       type: String,
       required: true,
@@ -35,19 +45,26 @@ const BudgetSchema = new Schema<Budget>(
     amount: {
       type: Number,
       required: true,
+      min: 1,
+      max: 50_000,
+    },
+    categories: {
+      type: [BudgetCategorySchema],
+      required: true,
     },
     active: {
       type: Boolean,
       required: true,
+      default: true,
     },
   },
   {
-    collection: "transactions",
+    collection: "budgets",
     timestamps: true,
   },
 );
 
-BudgetSchema.index({ userId: 1 });
+BudgetSchema.index({ userId: 1, active: 1 });
 
 export const BudgetModel =
-  mongoose.models.Transaction || mongoose.model<Budget>("Budget", BudgetSchema);
+  mongoose.models.Budget || mongoose.model<Budget>("Budget", BudgetSchema);

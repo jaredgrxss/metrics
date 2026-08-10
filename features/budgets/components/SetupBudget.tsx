@@ -9,12 +9,9 @@ import CreateBudgetForm from "./CreateBudgetForm";
 import {
   Sheet,
   SheetHeader,
-  SheetFooter,
   SheetTitle,
-  SheetTrigger,
   SheetDescription,
   SheetContent,
-  SheetClose,
 } from "@/components/ui/sheet";
 
 export default function SetupBudget() {
@@ -41,6 +38,7 @@ export default function SetupBudget() {
     { label: "Travel", icon: Plane },
     { label: "Shopping", icon: ShoppingBag },
   ];
+
   return (
     <>
       <section className="flex flex-col mx-5 gap-y-5 my-10">
@@ -99,8 +97,11 @@ export default function SetupBudget() {
         </Button>
       </section>
       <Sheet open={createBudgetFormOpen} onOpenChange={setCreateBudgetFormOpen}>
-        <SheetContent side="bottom" className="h-[90svh] rounded-t-2xl">
-          <SheetHeader className="border-b">
+        <SheetContent
+          side="bottom"
+          className="data-[side=bottom]:h-auto data-[side=bottom]:max-h-[95svh] rounded-t-2xl"
+        >
+          <SheetHeader className="shrink-0 border-b">
             <SheetTitle className="font-semibold text-xl">
               Setup monthly limits
             </SheetTitle>
@@ -108,12 +109,7 @@ export default function SetupBudget() {
               Adjust your categories while keeping your total in view
             </SheetDescription>
           </SheetHeader>
-          <div className="flex-1 overflow-y-auto px-6 py-4">
-            <CreateBudgetForm />
-          </div>
-          <SheetFooter className="border-t">
-            <Button>Create Budget</Button>
-          </SheetFooter>
+          <CreateBudgetForm />
         </SheetContent>
       </Sheet>
     </>
