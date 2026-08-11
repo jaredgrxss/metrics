@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Car, Plane, ShoppingBag, Utensils } from "lucide-react";
 import { useState } from "react";
-import CreateBudgetForm from "./CreateBudgetForm";
+import CreateBudgetForm from "./create-budget-form";
 import {
   Sheet,
   SheetHeader,

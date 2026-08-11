@@ -2,8 +2,13 @@ import type { MetricRingTone } from "@/features/dashboard/components/metric-ring
 import type { InvestmentHoldingSnapshot } from "@/lib/db/models/investment_holdings_snapshots";
 import type { Transaction } from "@/lib/db/models/transactions";
 import { addUtcDays } from "@/lib/date-utils";
+import type { Budget } from "@/lib/db/models/budgets";
 
 export type DashboardTransaction = Transaction & {
+  _id: unknown;
+};
+
+export type DashboardBudget = Budget & {
   _id: unknown;
 };
 
@@ -29,6 +34,7 @@ export function isSpendingTransaction(transaction: DashboardTransaction) {
 }
 
 export function getUserMetricsFromData(
+  budget: DashboardBudget | null,
   transactions: DashboardTransaction[],
   investmentSnapshots: DashboardInvestmentHoldingSnapshot[],
   startDate: Date,
@@ -42,7 +48,7 @@ export function getUserMetricsFromData(
     },
     budget: {
       label: "Budget",
-      score: calculateBudgetScore(),
+      score: calculateBudgetScore(budget, transactions, startDate, endDate),
       tone: "sky",
     },
     growth: {
@@ -172,8 +178,36 @@ function calculateSpendingScore(
   return Math.round(Math.min(100, Math.max(0, score)));
 }
 
-function calculateBudgetScore() {
-  return null;
+function calculateBudgetScore(
+  budget: DashboardBudget | null,
+  transactions: DashboardTransaction[],
+  startDate: Date,
+  endDate: Date,
+) {
+  if (!budget || budget.amount <= 0) {
+    return null;
+  }
+
+  const monthStart = new Date(
+    Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth(), 1),
+  );
+  const nextMonthStart = new Date(
+    Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() + 1, 1),
+  );
+  const periodEnd = endDate < nextMonthStart ? endDate : nextMonthStart;
+
+  const monthlySpending = transactions
+    .filter(
+      (transaction) =>
+        isSpendingTransaction(transaction) &&
+        transaction.date >= monthStart &&
+        transaction.date < periodEnd,
+    )
+    .reduce((total, transaction) => total + transaction.amount, 0);
+
+  const percentageUsed = (monthlySpending / budget.amount) * 100;
+
+  return Math.round(Math.min(100, Math.max(0, percentageUsed)));
 }
 
 function calculateGrowthScore(
