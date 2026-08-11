@@ -10,6 +10,7 @@ import {
   sumSpendingByCategory,
   type DashboardInvestmentHoldingSnapshot,
   type DashboardTransaction,
+  type DashboardBudget,
   type UserMetricsOverview,
 } from "@/features/dashboard/calculations/metrics";
 import {
@@ -23,6 +24,7 @@ import {
 import { connectDB } from "@/lib/db";
 import { InvestmentHoldingSnapshotModel } from "@/lib/db/models/investment_holdings_snapshots";
 import { TransactionModel } from "@/lib/db/models/transactions";
+import { BudgetModel } from "@/lib/db/models/budgets";
 import { addUtcDays } from "@/lib/date-utils";
 
 export async function getUserMetricsOverview(
@@ -35,7 +37,11 @@ export async function getUserMetricsOverview(
   const baselineStartDate = addUtcDays(startDate, -56);
   const growthStartDate = addUtcDays(startDate, -14);
 
-  const [transactions, investmentSnapshots] = await Promise.all([
+  const [budget, transactions, investmentSnapshots] = await Promise.all([
+    BudgetModel.findOne({
+      userId,
+      active: true,
+    }).lean<DashboardBudget>(),
     TransactionModel.find({
       userId,
       date: {
@@ -54,6 +60,7 @@ export async function getUserMetricsOverview(
   ]);
 
   return getUserMetricsFromData(
+    budget,
     transactions,
     investmentSnapshots,
     startDate,
