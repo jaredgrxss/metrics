@@ -218,7 +218,7 @@ export default function CreateBudgetForm() {
                         }
                       }}
                     >
-                      <SelectTrigger className="w-[180px]">
+                      <SelectTrigger className="w-45">
                         <SelectValue placeholder="Category" />
                       </SelectTrigger>
                       <SelectContent>

@@ -55,7 +55,7 @@ export default function BudgetCategoriesCard({
             </div>
             <Progress
               value={progress}
-              className={`ml-[60px] mt-3 w-[calc(100%-60px)] ${progressColor}`}
+              className={`ml-15 mt-3 w-auto ${progressColor}`}
             />
           </div>
         );

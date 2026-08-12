@@ -68,7 +68,7 @@ export default function ChatWindow({
 
             return (
               <div key={`${message.role}-${message.createdAt}`}>
-                <div className="max-w-[38rem] text-[15px] md:text-[17px] leading-7 tracking-[-0.01em] text-black/72">
+                <div className="max-w-152 text-[15px] md:text-[17px] leading-7 tracking-[-0.01em] text-black/72">
                   <ReactMarkdown
                     components={{
                       p: ({ children }) => (
