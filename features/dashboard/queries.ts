@@ -21,6 +21,7 @@ import {
   calculateRecurringTransactions,
   type RecurringTransactionTileData,
 } from "@/features/dashboard/calculations/recurring";
+import { getDashboardBudgetContext } from "@/features/budgets/queries";
 import { connectDB } from "@/lib/db";
 import { InvestmentHoldingSnapshotModel } from "@/lib/db/models/investment_holdings_snapshots";
 import { TransactionModel } from "@/lib/db/models/transactions";
@@ -35,7 +36,6 @@ export async function getUserMetricsOverview(
   await connectDB();
 
   const baselineStartDate = addUtcDays(startDate, -56);
-  const growthStartDate = addUtcDays(startDate, -14);
 
   const [budget, transactions, investmentSnapshots] = await Promise.all([
     BudgetModel.findOne({
@@ -53,7 +53,7 @@ export async function getUserMetricsOverview(
     InvestmentHoldingSnapshotModel.find({
       userId,
       snapshotDate: {
-        $gte: growthStartDate,
+        $gte: startDate,
         $lt: endDate,
       },
     }).lean<DashboardInvestmentHoldingSnapshot[]>(),
@@ -76,13 +76,13 @@ export async function getDashboardSummaryInput(
   await connectDB();
 
   const baselineStartDate = addUtcDays(startDate, -56);
-  const investmentStartDate = addUtcDays(startDate, -56);
 
   const [
     metrics,
     currentTransactions,
     baselineTransactions,
     investmentSnapshots,
+    budgetContext,
   ] = await Promise.all([
     getUserMetricsOverview(userId, startDate, endDate),
     TransactionModel.find({
@@ -110,13 +110,14 @@ export async function getDashboardSummaryInput(
     InvestmentHoldingSnapshotModel.find({
       userId,
       snapshotDate: {
-        $gte: investmentStartDate,
+        $gte: startDate,
         $lt: endDate,
       },
     })
       .sort({ snapshotDate: -1 })
       .limit(1000)
       .lean<DashboardInvestmentHoldingSnapshot[]>(),
+    getDashboardBudgetContext(userId, startDate, endDate),
   ]);
 
   const currentSpending = sumSpending(currentTransactions);
@@ -144,8 +145,9 @@ export async function getDashboardSummaryInput(
     analysisGuidance: {
       spendingScore:
         "Higher is better. It compares selected-period spending against the user's recent baseline.",
-      budgetScore:
-        "Budget tracking is not configured yet. Do not critique budget adherence.",
+      budgetScore: budgetContext.configured
+        ? "Budget values are month-to-date for the month containing the selected period. Mention budget context only when it creates a useful insight, and do not list every category."
+        : "Budget tracking is not configured. Do not critique budget adherence.",
       growthScore:
         "Higher is better. A score of 50 can mean there is not enough investment history yet.",
       transfers:
@@ -153,6 +155,7 @@ export async function getDashboardSummaryInput(
       tone: "Be specific, calm, and useful. Mention numbers only when they explain a pattern.",
     },
     metrics,
+    budget: budgetContext,
     aggregates: {
       currentSpending,
       baselineSpending,
@@ -218,7 +221,6 @@ export async function getDashboardTiles(
   await connectDB();
 
   const baselineStartDate = addUtcDays(startDate, -56);
-  const investmentStartDate = addUtcDays(startDate, -14);
 
   const [transactions, investmentSnapshots] = await Promise.all([
     TransactionModel.find({
@@ -232,7 +234,7 @@ export async function getDashboardTiles(
     InvestmentHoldingSnapshotModel.find({
       userId,
       snapshotDate: {
-        $gte: investmentStartDate,
+        $gte: startDate,
         $lt: endDate,
       },
     }).lean<DashboardInvestmentHoldingSnapshot[]>(),

@@ -1,11 +1,19 @@
 import requireSession from "@/features/auth/require-session";
-import { Card } from "@/components/ui/card";
+import {
+  calculateBudgetCategorySummaries,
+  calculateBudgetOverview,
+} from "@/features/budgets/calculations";
 import {
   fetchTransactionsForMonth,
   getActiveUserBudget,
 } from "@/features/budgets/queries";
 import SetupBudget from "@/features/budgets/components/setup-budget";
 import TotalBudgetCard from "@/features/budgets/components/total-budget-card";
+import BudgetStatsCards from "@/features/budgets/components/budget-stats-cards";
+import BudgetCategoriesCard from "@/features/budgets/components/budget-categories-card";
+
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 
 export default async function BudgetsPage() {
   const session = await requireSession();
@@ -22,26 +30,40 @@ export default async function BudgetsPage() {
       session.user.id,
       currentDate.getUTCMonth() + 1,
       currentDate.getUTCFullYear(),
+      currentDate,
     ),
   ]);
 
   if (!budget) return <SetupBudget />;
 
+  const budgetOverview = calculateBudgetOverview(
+    budget,
+    transactions,
+    currentDate,
+  );
+  const budgetCategories = calculateBudgetCategorySummaries(
+    budget.categories,
+    transactions,
+  );
+
   return (
-    <section className="flex flex-col my-5 mx-2 gap-y-5">
+    <section className="flex flex-col mt-5 mb-5 mx-2 gap-y-5">
       <div>
         <p className="text-black/50 font-semibold text-sm">{currentMonth}</p>
         <h1 className="font-bold text-2xl">Your Budget</h1>
       </div>
-      <TotalBudgetCard budget={budget} transactions={transactions} />
-      <div className="flex flex-1 justify-between gap-5">
-        <Card className="flex-1 p-3">
-          <p className="text-gray-600">Daily average</p>
-        </Card>
-        <Card className="flex-1 p-3">
-          <p className="text-gray-600">Days remaining</p>
-        </Card>
+      <TotalBudgetCard overview={budgetOverview} />
+      <BudgetStatsCards overview={budgetOverview} />
+      <div className="flex flex-1 justify-between px-2">
+        <p className="font-semibold">Categories</p>
+        <Button
+          variant="ghost"
+          className="text-primary font-semibold text-base"
+        >
+          Edit limits
+        </Button>
       </div>
+      <BudgetCategoriesCard categories={budgetCategories} />
     </section>
   );
 }

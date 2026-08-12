@@ -23,39 +23,9 @@ import {
   type BudgetCategory,
 } from "@/features/budgets/categories";
 import { createBudget } from "@/features/budgets/actions";
+import { categoryIcons } from "@/features/budgets/components/category-icons";
 
-import {
-  Car,
-  Clapperboard,
-  Hammer,
-  HandHeart,
-  HeartPulse,
-  House,
-  Landmark,
-  Plane,
-  Shapes,
-  ShoppingBag,
-  Sparkles,
-  Utensils,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
-
-const categoryIcons: Record<BudgetCategory, LucideIcon> = {
-  food: Utensils,
-  shopping: ShoppingBag,
-  entertainment: Clapperboard,
-  housing: House,
-  transportation: Car,
-  travel: Plane,
-  health: HeartPulse,
-  "personal-care": Sparkles,
-  home: Hammer,
-  services: Wrench,
-  "government-and-giving": HandHeart,
-  "bank-fees": Landmark,
-  other: Shapes,
-};
+import { Shapes } from "lucide-react";
 
 type BudgetCategoryEntry = {
   id: string;
