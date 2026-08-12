@@ -51,6 +51,12 @@
 - Avoid excessive mocking.
 - Add regression tests for bugs.
 
+## Commits and Pull Requests
+
+- Use Conventional Commits for commit messages and pull request titles: `<type>(<scope>): <brief description>`.
+- Keep each commit focused and give it a concise imperative description, for example `style(tailwind): use canonical utility classes`.
+- Use a pull request description with explicit `WHAT`, `WHY`, and `WHERE` sections. Explain the validation performed when relevant.
+
 ## Before Completing Work
 
 Run:
