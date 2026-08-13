@@ -58,7 +58,7 @@ export default async function BudgetsPage() {
         <p className="font-semibold">Categories</p>
         <Button
           variant="ghost"
-          className="text-primary font-semibold text-base"
+          className="cursor-pointer text-primary font-semibold text-base"
         >
           Edit limits
         </Button>
