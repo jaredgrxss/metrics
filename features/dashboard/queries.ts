@@ -8,9 +8,6 @@ import {
   isSpendingTransaction,
   sumSpending,
   sumSpendingByCategory,
-  type DashboardInvestmentHoldingSnapshot,
-  type DashboardTransaction,
-  type DashboardBudget,
   type UserMetricsOverview,
 } from "@/features/dashboard/calculations/metrics";
 import {
@@ -24,8 +21,10 @@ import {
 import { getDashboardBudgetContext } from "@/features/budgets/queries";
 import { connectDB } from "@/lib/db";
 import { InvestmentHoldingSnapshotModel } from "@/lib/db/models/investment_holdings_snapshots";
+import type { InvestmentHoldingSnapshot } from "@/lib/db/models/investment_holdings_snapshots";
 import { TransactionModel } from "@/lib/db/models/transactions";
-import { BudgetModel } from "@/lib/db/models/budgets";
+import type { Transaction } from "@/lib/db/models/transactions";
+import { BudgetModel, type Budget } from "@/lib/db/models/budgets";
 import { addUtcDays } from "@/lib/date-utils";
 
 export async function getUserMetricsOverview(
@@ -41,7 +40,7 @@ export async function getUserMetricsOverview(
     BudgetModel.findOne({
       userId,
       active: true,
-    }).lean<DashboardBudget>(),
+    }).lean<Budget>(),
     TransactionModel.find({
       userId,
       date: {
@@ -49,14 +48,14 @@ export async function getUserMetricsOverview(
         $lt: endDate,
       },
       pending: false,
-    }).lean<DashboardTransaction[]>(),
+    }).lean<Transaction[]>(),
     InvestmentHoldingSnapshotModel.find({
       userId,
       snapshotDate: {
         $gte: startDate,
         $lt: endDate,
       },
-    }).lean<DashboardInvestmentHoldingSnapshot[]>(),
+    }).lean<InvestmentHoldingSnapshot[]>(),
   ]);
 
   return getUserMetricsFromData(
@@ -95,7 +94,7 @@ export async function getDashboardSummaryInput(
     })
       .sort({ date: -1 })
       .limit(1000)
-      .lean<DashboardTransaction[]>(),
+      .lean<Transaction[]>(),
     TransactionModel.find({
       userId,
       date: {
@@ -106,7 +105,7 @@ export async function getDashboardSummaryInput(
     })
       .sort({ date: -1 })
       .limit(1000)
-      .lean<DashboardTransaction[]>(),
+      .lean<Transaction[]>(),
     InvestmentHoldingSnapshotModel.find({
       userId,
       snapshotDate: {
@@ -116,7 +115,7 @@ export async function getDashboardSummaryInput(
     })
       .sort({ snapshotDate: -1 })
       .limit(1000)
-      .lean<DashboardInvestmentHoldingSnapshot[]>(),
+      .lean<InvestmentHoldingSnapshot[]>(),
     getDashboardBudgetContext(userId, startDate, endDate),
   ]);
 
@@ -230,14 +229,14 @@ export async function getDashboardTiles(
         $lt: endDate,
       },
       pending: false,
-    }).lean<DashboardTransaction[]>(),
+    }).lean<Transaction[]>(),
     InvestmentHoldingSnapshotModel.find({
       userId,
       snapshotDate: {
         $gte: startDate,
         $lt: endDate,
       },
-    }).lean<DashboardInvestmentHoldingSnapshot[]>(),
+    }).lean<InvestmentHoldingSnapshot[]>(),
   ]);
 
   const currentTransactions = transactions.filter(
@@ -272,7 +271,7 @@ export async function getRecurringTransactionsTile(
       $lt: asOfDate,
     },
     pending: false,
-  }).lean<DashboardTransaction[]>();
+  }).lean<Transaction[]>();
 
   return calculateRecurringTransactions(transactions);
 }
