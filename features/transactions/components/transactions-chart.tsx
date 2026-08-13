@@ -160,7 +160,7 @@ export default function TransactionsChart({
           }}
         >
           <SelectTrigger
-            className="hidden w-[160px] cursor-pointer rounded-lg sm:ml-auto sm:flex"
+            className="hidden w-40 cursor-pointer rounded-lg sm:ml-auto sm:flex"
             aria-label="Select a value"
           >
             <SelectValue placeholder="Select range">
@@ -187,7 +187,7 @@ export default function TransactionsChart({
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
         <ChartContainer
           config={chartConfig}
-          className="aspect-auto h-[250px] w-full"
+          className="aspect-auto h-62.5 w-full"
         >
           <AreaChart data={chartData}>
             <defs>
