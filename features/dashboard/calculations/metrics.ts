@@ -1,20 +1,8 @@
 import type { MetricRingTone } from "@/features/dashboard/components/metric-ring";
 import type { InvestmentHoldingSnapshot } from "@/lib/db/models/investment_holdings_snapshots";
 import type { Transaction } from "@/lib/db/models/transactions";
-import { addUtcDays } from "@/lib/date-utils";
 import type { Budget } from "@/lib/db/models/budgets";
-
-export type DashboardTransaction = Transaction & {
-  _id: unknown;
-};
-
-export type DashboardBudget = Budget & {
-  _id: unknown;
-};
-
-export type DashboardInvestmentHoldingSnapshot = InvestmentHoldingSnapshot & {
-  _id: unknown;
-};
+import { addUtcDays } from "@/lib/date-utils";
 
 type DashboardMetric = {
   label: string;
@@ -29,14 +17,14 @@ export type UserMetricsOverview = {
 };
 
 // Exclude account transfers from consumption-style spending calculations.
-export function isSpendingTransaction(transaction: DashboardTransaction) {
+export function isSpendingTransaction(transaction: Transaction) {
   return transaction.amount > 0 && transaction.category !== "TRANSFER_OUT";
 }
 
 export function getUserMetricsFromData(
-  budget: DashboardBudget | null,
-  transactions: DashboardTransaction[],
-  investmentSnapshots: DashboardInvestmentHoldingSnapshot[],
+  budget: Budget | null,
+  transactions: Transaction[],
+  investmentSnapshots: InvestmentHoldingSnapshot[],
   startDate: Date,
   endDate: Date,
 ): UserMetricsOverview {
@@ -59,7 +47,7 @@ export function getUserMetricsFromData(
   };
 }
 
-export function formatTransactionForSummary(transaction: DashboardTransaction) {
+export function formatTransactionForSummary(transaction: Transaction) {
   return {
     date: transaction.date.toISOString(),
     amount: transaction.amount,
@@ -69,13 +57,13 @@ export function formatTransactionForSummary(transaction: DashboardTransaction) {
   };
 }
 
-export function sumSpending(transactions: DashboardTransaction[]) {
+export function sumSpending(transactions: Transaction[]) {
   return transactions
     .filter(isSpendingTransaction)
     .reduce((total, transaction) => total + transaction.amount, 0);
 }
 
-export function sumSpendingByCategory(transactions: DashboardTransaction[]) {
+export function sumSpendingByCategory(transactions: Transaction[]) {
   return transactions
     .filter(isSpendingTransaction)
     .reduce<Record<string, number>>((totals, transaction) => {
@@ -118,7 +106,7 @@ export function getCategoryDeltas(
 }
 
 export function getPortfolioValuesBySnapshotDate(
-  snapshots: DashboardInvestmentHoldingSnapshot[],
+  snapshots: InvestmentHoldingSnapshot[],
 ) {
   const valuesByDate = new Map<string, number>();
 
@@ -140,7 +128,7 @@ export function getPortfolioValuesBySnapshotDate(
 }
 
 function calculateSpendingScore(
-  transactions: DashboardTransaction[],
+  transactions: Transaction[],
   startDate: Date,
   endDate: Date,
 ) {
@@ -179,8 +167,8 @@ function calculateSpendingScore(
 }
 
 function calculateBudgetScore(
-  budget: DashboardBudget | null,
-  transactions: DashboardTransaction[],
+  budget: Budget | null,
+  transactions: Transaction[],
   startDate: Date,
   endDate: Date,
 ) {
@@ -211,7 +199,7 @@ function calculateBudgetScore(
 }
 
 function calculateGrowthScore(
-  snapshots: DashboardInvestmentHoldingSnapshot[],
+  snapshots: InvestmentHoldingSnapshot[],
   startDate: Date,
   endDate: Date,
 ) {

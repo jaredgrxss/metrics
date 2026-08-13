@@ -1,9 +1,6 @@
-import {
-  isSpendingTransaction,
-  sumSpending,
-  type DashboardInvestmentHoldingSnapshot,
-  type DashboardTransaction,
-} from "./metrics";
+import { isSpendingTransaction, sumSpending } from "./metrics";
+import type { InvestmentHoldingSnapshot } from "@/lib/db/models/investment_holdings_snapshots";
+import type { Transaction } from "@/lib/db/models/transactions";
 
 export type DashboardTile = {
   id: string;
@@ -16,9 +13,9 @@ export type DashboardTile = {
 };
 
 export function calculateDashboardTiles(
-  currentTransactions: DashboardTransaction[],
-  baselineTransactions: DashboardTransaction[],
-  investmentSnapshots: DashboardInvestmentHoldingSnapshot[],
+  currentTransactions: Transaction[],
+  baselineTransactions: Transaction[],
+  investmentSnapshots: InvestmentHoldingSnapshot[],
   startDate: Date,
   endDate: Date,
 ): DashboardTile[] {
@@ -32,8 +29,8 @@ export function calculateDashboardTiles(
 }
 
 function calcWeeklySpend(
-  currentTransactions: DashboardTransaction[],
-  baselineTransactions: DashboardTransaction[],
+  currentTransactions: Transaction[],
+  baselineTransactions: Transaction[],
 ): DashboardTile {
   const weeklySpend = sumSpending(currentTransactions);
   const baselineAverage = sumSpending(baselineTransactions) / 8;
@@ -58,7 +55,7 @@ function calcWeeklySpend(
 }
 
 function calcLargestCategory(
-  currentTransactions: DashboardTransaction[],
+  currentTransactions: Transaction[],
 ): DashboardTile {
   const spendingTransactions = currentTransactions.filter(
     isSpendingTransaction,
@@ -106,9 +103,7 @@ function calcLargestCategory(
   };
 }
 
-function calcTopMerchant(
-  currentTransactions: DashboardTransaction[],
-): DashboardTile {
+function calcTopMerchant(currentTransactions: Transaction[]): DashboardTile {
   const merchants = new Map<string, { amount: number; count: number }>();
 
   for (const transaction of currentTransactions.filter(isSpendingTransaction)) {
@@ -155,8 +150,8 @@ function calcTopMerchant(
 }
 
 function calcTransactionCount(
-  currentTransactions: DashboardTransaction[],
-  baselineTransactions: DashboardTransaction[],
+  currentTransactions: Transaction[],
+  baselineTransactions: Transaction[],
 ): DashboardTile {
   const currentCount = currentTransactions.filter(isSpendingTransaction).length;
   const baselineAverageCount =
@@ -177,7 +172,7 @@ function calcTransactionCount(
 }
 
 function calcPortfolioChange(
-  snapshots: DashboardInvestmentHoldingSnapshot[],
+  snapshots: InvestmentHoldingSnapshot[],
   startDate: Date,
   endDate: Date,
 ): DashboardTile {
@@ -241,7 +236,7 @@ function calcPortfolioChange(
 }
 
 function getPortfolioValuesByDateAndAccount(
-  snapshots: DashboardInvestmentHoldingSnapshot[],
+  snapshots: InvestmentHoldingSnapshot[],
 ) {
   const valuesByDate = new Map<
     string,

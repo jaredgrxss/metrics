@@ -15,12 +15,12 @@ const settingActions = [
   {
     title: "Connected accounts",
     description: "Review linked institutions and account sync status",
-    href: "",
+    href: "/accounts",
   },
   {
     title: "Budgets",
     description: "Set spending targets for your dashboard metrics",
-    href: "",
+    href: "/budgets",
   },
   {
     title: "Export data",

@@ -1,4 +1,5 @@
-import { isSpendingTransaction, type DashboardTransaction } from "./metrics";
+import { isSpendingTransaction } from "./metrics";
+import type { Transaction } from "@/lib/db/models/transactions";
 import { addMonths } from "date-fns";
 import { formatUtcMonthDay, startOfUtcDay } from "@/lib/date-utils";
 
@@ -15,9 +16,9 @@ export type RecurringTransactionTileData = {
 };
 
 export function calculateRecurringTransactions(
-  transactions: DashboardTransaction[],
+  transactions: Transaction[],
 ): RecurringTransactionTileData {
-  const merchantGroups = new Map<string, DashboardTransaction[]>();
+  const merchantGroups = new Map<string, Transaction[]>();
 
   for (const transaction of transactions) {
     if (!isSpendingTransaction(transaction) || !transaction.merchantName) {
