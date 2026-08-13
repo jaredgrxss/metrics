@@ -4,6 +4,7 @@ import {
   AccountsGetRequest,
   Configuration,
   CountryCode,
+  ItemRemoveRequest,
   ItemPublicTokenExchangeRequest,
   LinkTokenCreateRequest,
   PlaidApi,
@@ -86,6 +87,15 @@ export async function exchangePublicToken(public_token: string) {
     item_id: response.data.item_id,
     access_token: response.data.access_token,
   };
+}
+
+export async function removePlaidItem(accessToken: string) {
+  const client = getPlaidClient();
+  const config: ItemRemoveRequest = {
+    access_token: accessToken,
+  };
+
+  await client.itemRemove(config);
 }
 
 export async function fetchAccounts(access_token: string) {
